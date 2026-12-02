@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "parcel index.html paddington.html",
-    "build": "parcel build index.html paddington.html"
+    "build": "parcel build index.html paddington.html",
+    "dev": "parcel index.html paddington.html"
   },
   "repository": {
     "type": "git",
@@ -17,9 +18,13 @@
   },
   "homepage": "https://github.com/1Dimastiks1/Kyrsusmov#readme",
   "devDependencies": {
+    "@parcel/packager-raw-url": "^2.16.4",
+    "@parcel/transformer-jsonld": "^2.16.4",
     "parcel": "^2.16.4"
   },
   "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13",
     "simple-notify": "^1.0.6"
   }
 }

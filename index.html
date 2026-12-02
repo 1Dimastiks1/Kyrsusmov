@@ -3,1203 +3,975 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Перші Київські Курси | Кам'янець-Подільський | Іноземні мови, НМТ та міжнародні іспити</title>
-  <meta name="description" content="Мережа освітніх закладів «Перші Київські Курси» у Кам'янці-Подільському: понад 27 років досвіду. Англійська, польська, німецька, італійська, іспанська для дітей та дорослих, підготовка до НМТ та IELTS.">
-  <link rel="shortcut icon" href="https://res2.weblium.site/res/65784c26a16541000fbe2749/657f6a28286f8a000e39b70d_optimized" type="image/png">
+  <title>Перші Київські Курси — іноземні мови в Кам'янці-Подільському</title>
+  <meta name="description" content="Англійська, німецька, польська, італійська та іспанська для дітей і дорослих. Підготовка до НМТ, IELTS, TOEFL, FCE. 27 років досвіду, 5 500+ випускників. Кам'янець-Подільський, вул. Симона Петлюри, 16.">
+  <meta name="theme-color" content="#dce9f4">
+  <meta property="og:title" content="Перші Київські Курси — мови, що відкривають світ">
+  <meta property="og:description" content="27 років викладання. Сертифіковані викладачі Cambridge TKT. Групи до 10 студентів. Онлайн та офлайн.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff5a36'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='white'%3E1K%3C/text%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="./src/css/reset.css">
-  <link rel="stylesheet" href="./src/css/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/css/base.css">
+  <link rel="stylesheet" href="./src/css/home.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LanguageSchool",
+    "name": "Перші Київські Курси іноземних мов",
+    "telephone": "+380673816438",
+    "email": "kursymov.kp@gmail.com",
+    "url": "https://kursymov.com.ua/",
+    "address": { "@type": "PostalAddress", "streetAddress": "вул. Симона Петлюри, 16", "addressLocality": "Кам'янець-Подільський", "addressRegion": "Хмельницька область", "postalCode": "32302", "addressCountry": "UA" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 48.6760332, "longitude": 26.586097 },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "24" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
+    ]
+  }
+  </script>
+  <!-- Дозволяє відкривати сайт і без збірки (напр. GitHub Pages з кореня репозиторію) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "gsap/MotionPathPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/MotionPathPlugin.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+    }
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ПРОГРЕС-БАР ПРОКРУТКИ -->
-  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-
-  <!-- ПРОМО-БАНЕР -->
-  <div class="promo-top-bar" id="promoBar">
-    🔥 Осінній набір 2026 — безкоштовне пробне заняття для нових учнів!
-    <a href="#quiz">Пройти тест →</a>
-    <button class="promo-close" onclick="closePromoBar()" aria-label="Закрити">✕</button>
-  </div>
-
-    <!-- ================= ВЕРХНЯ КОНТАКТНА ПАНЕЛЬ ================= -->
-  <div class="header-top-bar">
-    <div class="container header-top-inner">
-      <div class="header-top-left">
-        <span>📍 Кам'янець-Подільський: вул. Симона Петлюри, 16 • вул. Героїв Маріуполя, 4-м</span>
-      </div>
-      <div class="header-top-right">
-        <a href="tel:+380673816438" class="header-top-phone">📞 (067) 38 164 38</a>
-        <span class="header-top-sep">•</span>
-        <a href="tel:+380688829988" class="header-top-phone">📞 (068) 88 299 88</a>
-        <span class="header-top-sep">•</span>
-        <span class="header-top-hours">Пн–Пт: 10:00–19:00</span>
-      </div>
+  <!-- ============ ПРЕЛОАДЕР ============ -->
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__words">
+      <span>Привіт</span><span>Hello</span><span>Hallo</span><span>Cześć</span><span>Ciao</span><span>¡Hola!</span><span>你好</span>
     </div>
+    <div class="preloader__count"><span data-count>0</span>%</div>
   </div>
 
-  <!-- ================= ГОЛОВНА ШАПКА САЙТУ ================= -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <a href="#hero" class="logo-link" aria-label="Перші Київські Курси">
-        <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c23eeff71caf000fb826c2" alt="Логотип Перші Київські Курси" class="logo-emblem" width="48" height="48" onerror="this.src='https://res2.weblium.site/res/65784c26a16541000fbe2749/657f6a28286f8a000e39b70d_optimized'">
-        <div class="logo-texts">
-          <span class="logo-title">Перші Київські Курси</span>
-          <span class="logo-subtitle">Кам'янець-Подільський • 27+ років</span>
-        </div>
-      </a>
-
-      <nav aria-label="Основна навігація">
-        <ul class="nav-links">
-          <li><a href="#hero" class="nav-link">Головна</a></li>
-          <li><a href="#courses" class="nav-link">Курси</a></li>
-          <li><a href="#quiz" class="nav-link">Експрес-тест <span class="nav-badge-pill">Тест</span></a></li>
-          <li><a href="paddington.html" class="nav-link">Падінгтон 🧸</a></li>
-          <li><a href="#team" class="nav-link">Викладачі</a></li>
-          <li><a href="#calculator" class="nav-link">Ціни</a></li>
-          <li><a href="#reviews" class="nav-link">Відгуки</a></li>
-          <li><a href="#contacts" class="nav-link">Контакти</a></li>
-          <li class="mobile-nav-footer">
-            <a href="tel:+380673816438" class="mobile-nav-phone">📞 (067) 38 164 38</a>
-            <a href="tel:+380688829988" class="mobile-nav-phone">📞 (068) 88 299 88</a>
-            <button class="btn btn-accent" style="width: 100%;" onclick="openModal('Безкоштовне тестування')">Записатися на тест 🚀</button>
-          </li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="tel:+380673816438" class="header-call-btn" title="Зателефонувати">
-          📞 (067) 38 164 38
+  <!-- ============ ХЕДЕР ============ -->
+  <header class="hdr" data-header>
+    <div class="hdr__island">
+      <div class="hdr__bar">
+        <a href="#top" class="hdr__brand" aria-label="Перші Київські Курси — на головну">
+          <span class="hdr__mark"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c23eeff71caf000fb826c2" alt="" width="40" height="40"><svg class="hdr__ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="hdr__ring-bg" cx="24" cy="24" r="22.5"/><circle class="hdr__ring-fg" cx="24" cy="24" r="22.5" pathLength="1" data-progress-ring/></svg></span>
+          <span class="hdr__name">Перші Київські<br>Курси</span>
         </a>
-        <button class="theme-toggle-btn" aria-label="Змінити тему">🌙</button>
-        <button class="header-cta-btn" onclick="openModal('Безкоштовне тестування та консультація')">
-          Безкоштовний тест
-        </button>
-        <button class="mobile-burger-btn" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+        <nav class="hdr__nav" aria-label="Основна навігація" data-nav>
+          <span class="hdr__pill" data-nav-pill aria-hidden="true"></span>
+          <a href="#programs" data-scramble>Програми</a><a href="#languages" data-scramble>Мови</a><a href="#team" data-scramble>Команда</a><a href="#pricing" data-scramble>Ціни</a><a href="#reviews" data-scramble>Відгуки</a><a href="#contacts" data-scramble>Контакти</a>
+        </nav>
+        <div class="hdr__actions">
+          <a href="./paddington.html" class="hdr__chip" data-cursor="Садочок"><span class="hdr__chip-dot"></span>Paddington</a>
+          <button class="pill-btn pill-btn--blue pill-btn--sm" data-open-modal="Безкоштовне тестування рівня" data-interest="Тестування" data-magnetic>Записатися</button>
+          <button class="hdr__menu" data-burger aria-label="Меню" aria-expanded="false"><span class="hdr__menu-txt">Меню</span><i><span></span><span></span></i></button>
+        </div>
+      </div>
+      <div class="hdr__panel" data-panel>
+        <div class="hdr__panel-in">
+          <nav class="hdr__panel-nav" aria-label="Мобільна навігація">
+            <a href="#programs"><small>01</small>Програми</a><a href="#languages"><small>02</small>Мови</a><a href="#team"><small>03</small>Команда</a><a href="#pricing"><small>04</small>Ціни</a><a href="#reviews"><small>05</small>Відгуки</a><a href="#contacts"><small>06</small>Контакти</a>
+            <a href="./paddington.html" class="is-accent"><small>07</small>Садочок Paddington ↗</a>
+          </nav>
+          <div class="hdr__panel-foot">
+            <a href="tel:+380673816438">(067) 38 164 38</a>
+            <a href="tel:+380688829988">(068) 88 299 88</a>
+            <button class="pill-btn pill-btn--blue" data-open-modal="Безкоштовне тестування рівня" data-interest="Тестування">Безкоштовний тест</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- ================= HERO СЕКЦІЯ ================= -->
-  <section id="hero" class="hero-section">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-text-col">
-          <div class="hero-badge-row">
-            <span class="hero-badge-accent">🔥 Набір на 2026 рік відкрито</span>
-            <span class="hero-badge-gold">⭐ 27+ років досвіду викладання</span>
-          </div>
+  <main id="top">
 
-          <h1 class="hero-title">
-            Твій надійний простір для <span class="highlight-blue">вільного володіння</span> іноземними мовами
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-hero>
+      <div class="hero__frame">
+        <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+        <div class="hero__word" aria-hidden="true"><span data-hero-word>ПЕРШІ</span></div>
+        <figure class="hero__figure" data-hero-figure>
+          <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca20b304743a000f6678f0_optimized_1669_c1574x2357-71x54.webp" alt="Ірина Ярема — засновниця Перших Київських Курсів" fetchpriority="high">
+        </figure>
+
+        <div class="hero__copy">
+          <div class="hero__top">
+            <a class="rating-chip" href="https://maps.app.goo.gl/UQ68QSyd8jJ5AJp77" target="_blank" rel="noopener" data-hero-fade>
+              <span class="rating-chip__stars" aria-hidden="true">★★★★★</span>
+              <b>4,8</b> Google · 24 відгуки
+            </a>
+            <span class="status-chip" data-open-status data-hero-fade><i></i><span>Перевіряємо графік…</span></span>
+          </div>
+          <h1 class="hero__title">
+            <span class="split-line"><span class="hero__line">Іноземні мови</span></span>
+            <span class="split-line"><span class="hero__line hero__line--indent"><span class="amp">&amp;</span> <span data-sparkles="6">нові можливості</span></span></span>
           </h1>
-
-          <p class="hero-desc reveal reveal-delay-1">
-            Провідна мережа мовних центрів у Кам'янці-Подільському. Вивчайте <strong>англійську, польську, німецьку, італійську та іспанську</strong> за автентичними програмами Oxford та Cambridge. Гарантована підготовка до <strong>НМТ / ЗНО та іспитів IELTS, TOEFL, CEFR</strong>.
+          <p class="hero__lead" data-hero-fade>
+            Вивчайте
+            <span class="rotator" data-rotator aria-live="polite">
+              <span class="rotator__word is-active">англійську</span>
+              <span class="rotator__word">німецьку</span>
+              <span class="rotator__word">польську</span>
+              <span class="rotator__word">італійську</span>
+              <span class="rotator__word">іспанську</span>
+            </span>
+            з командою, що 27 років веде Кам'янець-Подільський до вільного мовлення, НМТ та сертифікатів Cambridge.
           </p>
-
-          <div class="hero-actions reveal reveal-delay-2">
-            <a href="#quiz" class="btn btn-accent btn-lg">
-              🎯 Пройти експрес-тест (2 хв)
-            </a>
-            <a href="#courses" class="btn btn-outline btn-lg">
-              Переглянути курси ↓
-            </a>
-          </div>
-
-          <div class="hero-stats-row reveal reveal-delay-3">
-            <div class="hero-stat-card">
-              <span class="hero-stat-num" data-counter="5500" data-suffix="+">5 500+</span>
-              <span class="hero-stat-label">випускників здобули сертифікати CEFR</span>
-            </div>
-            <div class="hero-stat-card">
-              <span class="hero-stat-num" data-counter="27" data-suffix=" років">27 років</span>
-              <span class="hero-stat-label">бездоганної академічної репутації</span>
-            </div>
-            <div class="hero-stat-card">
-              <span class="hero-stat-num" data-counter="5" data-suffix=" мов">5 мов</span>
-              <span class="hero-stat-label">для дітей від 2 років та дорослих</span>
-            </div>
-          </div>
-
-          <!-- Скрол-хінт (ховається при скролі) -->
-          <div class="hero-scroll-hint" id="heroScrollHint">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 5v14M5 12l7 7 7-7"/>
-            </svg>
-            Гортайте вниз
-          </div>
-        </div>
-
-        <div class="hero-visual-wrapper">
-          <div class="hero-main-photo-card">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c64afedc3ff6000fa26dfa_optimized_1395_c1395x931-0x0" alt="Навчальний процес у Перших Київських Курсах">
-          </div>
-          
-          <div class="hero-floating-badge-top">
-            <span>🎓 Сертифікати Cambridge & CEFR</span>
-          </div>
-
-          <div class="hero-floating-badge">
-            <div class="hero-floating-icon">👥</div>
-            <div>
-              <strong style="display:block; font-size: 15px;">Камерні міні-групи</strong>
-              <span style="font-size: 13px; color: var(--text-muted);">Лише 4–8 студентів для максимуму практики</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ІНТЕРАКТИВНИЙ ЕКСПРЕС-ТЕСТ ================= -->
-  <section id="quiz" class="quiz-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">⚡ Інтерактивний тест</span>
-        <h2 class="section-title">Перевір свій рівень англійської за 2 хвилини</h2>
-        <p class="section-subtitle">
-          Дайте відповіді на 5 коротких запитань і дізнайтеся свій орієнтовний рівень (A1–C1) та найкращу програму навчання в ПКК.
-        </p>
-      </div>
-
-      <div class="quiz-card">
-        <div id="quizActiveWrap">
-          <div class="quiz-progress-bar-wrap">
-            <div id="quizProgressBar" class="quiz-progress-bar"></div>
-          </div>
-
-          <div class="quiz-header-meta">
-            <span id="quizCount">Питання 1 з 5</span>
-            <span>English Proficiency Mini-Check</span>
-          </div>
-
-          <h3 id="quizQuestionTitle" class="quiz-question-title">Завантаження питання...</h3>
-
-          <div id="quizOptionsGrid" class="quiz-options-grid">
-            <!-- Генерується динамічно через JS -->
-          </div>
-
-          <div class="quiz-footer">
-            <span style="font-size: 14px; color: var(--text-muted);">Оберіть один варіант відповіді</span>
-            <button id="quizNextBtn" class="btn btn-primary" disabled>Наступне питання →</button>
-          </div>
-        </div>
-
-        <!-- Блок результату -->
-        <div id="quizResultBox" class="quiz-result-box">
-          <div id="quizLevelBadge" class="quiz-result-level-badge">B1 (Intermediate)</div>
-          <h3 id="quizResultTitle" class="quiz-result-title">Чудовий результат!</h3>
-          <p id="quizResultDesc" class="quiz-result-desc">
-            Опис результату та рекомендації...
-          </p>
-          <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-            <button id="quizResultCta" class="btn btn-accent btn-lg">Записатися на безкоштовний пробний урок</button>
-            <button id="quizRestartBtn" class="btn btn-outline">Пройти ще раз ↻</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= КУРСИ ТА НАВЧАЛЬНІ ПРОГРАМИ ================= -->
-  <section id="courses" class="courses-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">📚 Наші напрямки</span>
-        <h2 class="section-title">Освітні програми Перших Київських Курсів</h2>
-        <p class="section-subtitle">
-          Від перших слів для малюків до міжнародних іспитів найвищого рівня для вступу в закордонні університети.
-        </p>
-      </div>
-
-      <!-- Фільтр-таби -->
-      <div class="course-filter-tabs">
-        <button class="tab-btn active" data-filter="all">Всі напрямки (6)</button>
-        <button class="tab-btn" data-filter="kids">Дошкільнята</button>
-        <button class="tab-btn" data-filter="teens">Школярі</button>
-        <button class="tab-btn" data-filter="nmt">НМТ / ЗНО</button>
-        <button class="tab-btn" data-filter="exams">IELTS & TOEFL</button>
-        <button class="tab-btn" data-filter="adults">Дорослі</button>
-        <button class="tab-btn" data-filter="camp">Літній табір</button>
-      </div>
-
-      <!-- Сітка карток курсів -->
-      <div class="courses-grid">
-
-        <!-- Картка 1: Дошкільнята -->
-        <div class="course-card" data-category="kids">
-          <div class="course-card-image-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac4f3db22075f4b4346104_optimized_1280_c1280x851-0x0.webp" alt="Іноземні мови для дошкільнят">
-            <span class="course-card-category-badge">2–6 років</span>
-            <div class="course-card-price-badge">від <span>240 грн</span> / заняття</div>
-          </div>
-          <div class="course-card-body">
-            <h3 class="course-card-title">Іноземні мови для дошкільнят</h3>
-            <p class="course-card-desc">
-              Ігрова методика занурення в мовне середовище без зубріння. Діти вчать пісні, казки, розвивають моторику та вимову природним шляхом.
-            </p>
-            <ul class="course-features-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Формат: міні-групи до 6 дітей
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Тривалість: 60 хв, 2 рази на тиждень
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Матеріали: Oxford Phonics World
-              </li>
-            </ul>
-            <button class="btn btn-primary" onclick="openModal('Курс для дошкільнят (2-6 років)')">Записатися на пробне</button>
-          </div>
-        </div>
-
-        <!-- Картка 2: Школярі -->
-        <div class="course-card" data-category="teens">
-          <div class="course-card-image-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac51b0b22075f4b4346b5f_optimized_1280_c1280x851-0x0.webp" alt="Іноземні мови для школярів">
-            <span class="course-card-category-badge">1–11 класи</span>
-            <div class="course-card-price-badge">від <span>330 грн</span> / заняття</div>
-          </div>
-          <div class="course-card-body">
-            <h3 class="course-card-title">Іноземні мови для школярів</h3>
-            <p class="course-card-desc">
-              Подолання шкільного мовного бар'єру, розвиток впевненої розмовної мови, граматики та аудіювання. Англійська, німецька та польська мови.
-            </p>
-            <ul class="course-features-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Групи 4–8 учнів за віком та рівнем
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Відпрацювання пропусків у суботу
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Доступ до особистого кабінету студента
-              </li>
-            </ul>
-            <button class="btn btn-primary" onclick="openModal('Курс для школярів (1-11 класи)')">Записатися на пробне</button>
-          </div>
-        </div>
-
-        <!-- Картка 3: НМТ / ЗНО (Популярний) -->
-        <div class="course-card highlighted" data-category="teens nmt">
-          <div class="course-card-image-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/6579d736b374c4000e887493_optimized_1920_c1920x1281-0x0.webp" alt="Підготовка до НМТ">
-            <span class="course-card-category-badge" style="background: var(--pkk-coral);">🏆 ТОП Результати</span>
-            <div class="course-card-price-badge">від <span>330 грн</span> / 90 хв</div>
-          </div>
-          <div class="course-card-body">
-            <h3 class="course-card-title">Комплексна підготовка до НМТ / ЗНО</h3>
-            <p class="course-card-desc">
-              Інтенсивний курс для випускників 10–11 класів. Алгоритми швидкого вирішення тестів, граматичні пастки, регулярні Mock Tests за таймером. Середній бал студентів — 190+.
-            </p>
-            <ul class="course-features-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                2 рази на тиждень по 90 хв
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Щомісячна симуляція реального НМТ
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Викладачі — сертифіковані експерти ЗНО
-              </li>
-            </ul>
-            <button class="btn btn-accent" onclick="openModal('Курс підготовки до НМТ/ЗНО')">Забронювати місце</button>
-          </div>
-        </div>
-
-        <!-- Картка 4: Міжнародні іспити IELTS & TOEFL -->
-        <div class="course-card" data-category="exams adults">
-          <div class="course-card-image-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65799c36f4059a000fb19f89_optimized_1920_c1613x1076-151x70.webp" alt="Підготовка до IELTS">
-            <span class="course-card-category-badge">CEFR B2–C1</span>
-            <div class="course-card-price-badge">від <span>330 грн</span> / 90 хв</div>
-          </div>
-          <div class="course-card-body">
-            <h3 class="course-card-title">Підготовка до IELTS, TOEFL, FCE, CAE</h3>
-            <p class="course-card-desc">
-              Спеціалізований тренінг для виїзду, роботи та вступу до іноземних ВНЗ. Глибоке відпрацювання Academic Writing, швидкого читання та впевненого мовлення.
-            </p>
-            <ul class="course-features-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Детальна перевірка есе викладачами CELTA
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Speaking тренінги та робота з таймером
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Гарантія результату B2–C1
-              </li>
-            </ul>
-            <button class="btn btn-primary" onclick="openModal('Підготовка до IELTS / TOEFL / FCE')">Записатися на тестування</button>
-          </div>
-        </div>
-
-        <!-- Картка 5: Дорослі та корпоративні -->
-        <div class="course-card" data-category="adults">
-          <div class="course-card-image-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/697b28eb9537f0b5abace35f_optimized_1280_c1280x960-0x0.webp" alt="Іноземні мови для дорослих">
-            <span class="course-card-category-badge">A1 – C1</span>
-            <div class="course-card-price-badge">від <span>330 грн</span> / заняття</div>
-          </div>
-          <div class="course-card-body">
-            <h3 class="course-card-title">Іноземні мови для дорослих</h3>
-            <p class="course-card-desc">
-              Англійська, польська, німецька, італійська, іспанська. Курси General English, Business English, підготовка до співбесід в IT та міжнародних компаніях.
-            </p>
-            <ul class="course-features-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Гнучкий вечірній графік або онлайн у Zoom
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Акцент на розмовну практику (80% уроку)
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Розмовні клуби з носіями щотижня
-              </li>
-            </ul>
-            <button class="btn btn-primary" onclick="openModal('Курс для дорослих')">Записатися на курс</button>
-          </div>
-        </div>
-
-        <!-- Картка 6: Літній табір -->
-        <div class="course-card" data-category="camp kids teens">
-          <div class="course-card-image-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac5356b22075f4b434731f_optimized_960_c960x1280-0x0.webp" alt="English Summer Camp">
-            <span class="course-card-category-badge" style="background: var(--pkk-emerald);">☀️ Літо 2027</span>
-            <div class="course-card-price-badge"><span>8 800 грн</span> / 2 тижні</div>
-          </div>
-          <div class="course-card-body">
-            <h3 class="course-card-title">English Summer Camp</h3>
-            <p class="course-card-desc">
-              Денний табір для школярів у Кам'янці-Подільському: щоденні speaking клуби, носії мови, захоплюючі квести, творчі майстер-класи та екскурсії.
-            </p>
-            <ul class="course-features-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Понеділок – П'ятниця з 10:00 до 16:00
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Повне занурення в мовне середовище
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Смачні ланчі та активний відпочинок
-              </li>
-            </ul>
-            <button class="btn btn-gold" onclick="openModal('English Summer Camp 2026')">Забронювати путівку</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= СПЕЦІАЛЬНІ ПРОГРАМИ: PADDINGTON & SUMMER CAMP ================= -->
-  <section id="special" class="special-programs-section">
-    <div class="container">
-      <div class="special-programs-grid">
-        
-        <!-- Блок Paddington -->
-        <div class="special-banner-card">
-          <div class="special-banner-media">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c238926d0726000f82bdd9_optimized" alt="Англомовний простір Paddington">
-          </div>
-          <div class="special-banner-content">
-            <span class="special-banner-badge badge-paddington">🧸 Для найменших (2–6 років)</span>
-            <h3 class="special-banner-title">Англомовний простір "Paddington"</h3>
-            <p class="special-banner-desc">
-              Унікальна група неповного дня у затишному та безпечному просторі. Дитина перебуває в англомовному середовищі, розвиває сенсорику, логіку, взаємодіє з однолітками та засвоює другу мову як рідну.
-            </p>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
-              <span style="font-weight: 800; font-size: 18px; color: var(--pkk-blue);">680 грн / день</span>
-              <a href="paddington.html" class="btn btn-gold">Сайт простору Падінгтон 🧸 →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Блок Літній Табір -->
-        <div class="special-banner-card">
-          <div class="special-banner-media">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/6641d8e3587eb5b25b877847_optimized_1000_c1000x667-0x0" alt="English Summer Camp">
-          </div>
-          <div class="special-banner-content">
-            <span class="special-banner-badge badge-camp">🌴 Канікули з користю</span>
-            <h3 class="special-banner-title">Літній табір "English Summer Camp"</h3>
-            <p class="special-banner-desc">
-              10 днів суцільного драйву, спілкування англійською без гаджетів та нудних уроків! Справжні вожаті-викладачі, пізнавальні подорожі містом, майстер-класи та нові друзі на все життя.
-            </p>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
-              <span style="font-weight: 800; font-size: 18px; color: var(--pkk-emerald);">8 800 грн / зміна</span>
-              <button class="btn btn-primary" onclick="openModal('Запис у English Summer Camp')">Записатися в табір</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= НАША КОМАНДА / ВИКЛАДАЧІ ================= -->
-  <section id="team" class="team-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">👨‍🏫 Наші експерти</span>
-        <h2 class="section-title">Викладачі Перших Київських Курсів</h2>
-        <p class="section-subtitle">
-          Успіх наших студентів — у професіоналізмі, щирій любові до своєї справи та постійному розвитку команди.
-        </p>
-      </div>
-
-      <!-- Лідер команди: Ірина Ярема -->
-      <div class="team-lead-banner">
-        <div class="team-lead-photo">
-          <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca20b304743a000f6678f0_optimized_1669_c1574x2357-71x54.webp" alt="Ірина Ярема">
-        </div>
-        <div class="team-lead-info">
-          <span class="team-lead-badge">Керівниця освітнього центру</span>
-          <h3 class="team-lead-name">Ірина Ярема</h3>
-          <p class="team-lead-role">Викладач англійської та італійської мов</p>
-          <p class="team-lead-quote">
-            «Обмін енергією з нашими студентами дає поштовх до нових пошуків сучасних засобів, матеріалів та методик. Ми створюємо атмосферу, де мова стає природною частиною вашого життя!»
-          </p>
-          <button class="btn btn-gold" onclick="openModal('Консультація з методистом Іриною Яремою')">
-            Записатися на співбесіду
-          </button>
-        </div>
-      </div>
-
-      <!-- Сітка викладачів (реальні фото та досвід) -->
-      <div class="teachers-grid">
-
-        <!-- Викладач 1 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca213704743a000f667a5c_optimized_1669_c1476x2210-96x118.webp" alt="Ольга Груднєва" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 16 років</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Ольга Груднєва</h4>
-            <p class="teacher-subject">Англійська для підлітків, дорослих, НМТ/ЗНО, IELTS</p>
-            <p class="teacher-credo">«A teacher takes a hand, opens a mind, and touches a heart.»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 2 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21dbf033a7000f25c55f_optimized_1669_c1636x2450-19x29.webp" alt="Ірина Дубілей" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 23 роки</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Ірина Дубілей</h4>
-            <p class="teacher-subject">Викладач вищої категорії англійської мови</p>
-            <p class="teacher-credo">«Your personality creates your reality. Вірте у свій потенціал!»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 3 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca20c331959f000fb3ad74_optimized_1669_c1669x2500-0x0.webp" alt="Наталія Сіра" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 10 років</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Наталія Сіра</h4>
-            <p class="teacher-subject">Викладач англійської мови для дітей та підлітків</p>
-            <p class="teacher-credo">«You can! Зробіть перший крок і все обов'язково вдасться.»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 4 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65cf5714ec461b000e77ce8f_optimized_854_c837x1254-8x8.webp" alt="Тетяна Качаєва" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 10 років</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Тетяна Качаєва</h4>
-            <p class="teacher-subject">Викладач англійської мови та розмовних клубів</p>
-            <p class="teacher-credo">«There is always a chance to make things right.»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 5 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21c69d2c1b000ea141b2_optimized_1669_c1636x2450-17x13.webp" alt="Юлія Павлуцька" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 13 років</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Юлія Павлуцька</h4>
-            <p class="teacher-subject">Викладач англійської та німецької мов</p>
-            <p class="teacher-credo">«I touch the future. I teach. Навчання — це інвестиція у майбутнє.»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 6 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65cf54f1ec461b000e77c7d9_optimized_1920_c1761x2638-79x77.webp" alt="Анна Харовська" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 8 років</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Анна Харовська</h4>
-            <p class="teacher-subject">Викладач англійської та китайської мов</p>
-            <p class="teacher-credo">«Love what you do and do what you love.»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 7 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65dded541d37b5000e5fdbea_optimized_1920_c1920x2560-0x0.webp" alt="Юлія Зозуляк" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 21 рік</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Юлія Зозуляк</h4>
-            <p class="teacher-subject">Викладач англійської мови вищої категорії</p>
-            <p class="teacher-credo">«Роби те, у що закоханий, тоді ти зможеш усе.»</p>
-          </div>
-        </div>
-
-        <!-- Викладач 8 -->
-        <div class="teacher-card">
-          <div class="teacher-photo-wrap">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65d4969ab726fc000effbe62_optimized_1202_c1036x1551-77x128.webp" alt="Лілія Олійник" loading="lazy">
-            <span class="teacher-exp-tag">Стаж: 2 роки</span>
-          </div>
-          <div class="teacher-card-body">
-            <h4 class="teacher-name">Лілія Олійник</h4>
-            <p class="teacher-subject">Викладач інтерактивної англійської для молоді</p>
-            <p class="teacher-credo">«Сучасний підхід, драйв та позитивні емоції на кожному уроці!»</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР ВАРТОСТІ ================= -->
-  <section id="calculator" class="calc-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">💰 Прозора вартість</span>
-        <h2 class="section-title">Калькулятор вартості навчання</h2>
-        <p class="section-subtitle">
-          Розрахуйте орієнтовну вартість навчання залежно від віку студента та формату занять. Навчальні матеріали включено у вартість.
-        </p>
-      </div>
-
-      <div class="calc-box">
-        <form id="costCalculatorForm" class="calc-inputs" onsubmit="event.preventDefault()">
-          
-          <div class="calc-group">
-            <label>1. Вікова категорія або ціль навчання:</label>
-            <div class="calc-radio-group">
-              <div class="calc-radio-card">
-                <input type="radio" id="audKids" name="calcAudience" value="kids">
-                <label for="audKids" class="calc-radio-label">Дошкільнята (2–6 р.)</label>
-              </div>
-              <div class="calc-radio-card">
-                <input type="radio" id="audTeens" name="calcAudience" value="teens" checked>
-                <label for="audTeens" class="calc-radio-label">Школярі (1–11 кл.)</label>
-              </div>
-              <div class="calc-radio-card">
-                <input type="radio" id="audNmt" name="calcAudience" value="nmt">
-                <label for="audNmt" class="calc-radio-label">НМТ / IELTS / ЗНО</label>
-              </div>
-              <div class="calc-radio-card">
-                <input type="radio" id="audAdults" name="calcAudience" value="adults">
-                <label for="audAdults" class="calc-radio-label">Дорослі (A1–C1)</label>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-group">
-            <label>2. Формат занять:</label>
-            <div class="calc-radio-group">
-              <div class="calc-radio-card">
-                <input type="radio" id="fmtGroup" name="calcFormat" value="group" checked>
-                <label for="fmtGroup" class="calc-radio-label">Міні-група (4–8 осіб)</label>
-              </div>
-              <div class="calc-radio-card">
-                <input type="radio" id="fmtIntensive" name="calcFormat" value="intensive">
-                <label for="fmtIntensive" class="calc-radio-label">Інтенсив (3 р./тиждень)</label>
-              </div>
-              <div class="calc-radio-card" style="grid-column: span 2;">
-                <input type="radio" id="fmtIndiv" name="calcFormat" value="indiv">
-                <label for="fmtIndiv" class="calc-radio-label">Індивідуальні заняття (1-на-1)</label>
-              </div>
-            </div>
-          </div>
-
-        </form>
-
-        <div class="calc-result-panel">
-          <div class="calc-result-title">Розрахункова вартість:</div>
-          <div id="calcMonthlyPrice" class="calc-result-price">2 640 грн</div>
-          <div id="calcLessonPrice" class="calc-result-period">від 330 грн / заняття (90 хв)</div>
-
-          <ul id="calcDetailsText" class="calc-features-summary">
-            <li>✓ 8 занять на місяць</li>
-            <li>✓ Тривалість: 90 хв</li>
-            <li>✓ Формат: 4–8 осіб</li>
-            <li>✓ Безкоштовне відпрацювання у суботу</li>
-            <li>✓ Підручники Oxford / Cambridge</li>
-          </ul>
-
-          <button class="btn btn-accent btn-lg" style="width: 100%;" onclick="openModal('Запис за обраним тарифом калькулятора')">
-            Записатися за цим тарифом
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ПЕРЕВАГИ & МЕТОДИКА (WHY US) ================= -->
-  <section class="why-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">✨ Чому Перші Київські</span>
-        <h2 class="section-title">6 ключових переваг нашої школи</h2>
-        <p class="section-subtitle">
-          Ми не просто викладаємо граматику — ми допомагаємо вільно спілкуватися та досягати високих цілей.
-        </p>
-      </div>
-
-      <div class="advantages-grid-6">
-        <div class="advantage-box">
-          <div class="advantage-icon-bubble">🏆</div>
-          <div class="advantage-text-content">
-            <h3>27-річний досвід навчання</h3>
-            <p>За цей час ми відпрацювали власний, найбільш результативний і доступний стиль викладання для будь-якого віку.</p>
-          </div>
-        </div>
-
-        <div class="advantage-box">
-          <div class="advantage-icon-bubble">📜</div>
-          <div class="advantage-text-content">
-            <h3>Сертифіковані викладачі</h3>
-            <p>Наші педагоги мають міжнародні сертифікати Cambridge CELTA, TKT та постійно підвищують кваліфікацію.</p>
-          </div>
-        </div>
-
-        <div class="advantage-box">
-          <div class="advantage-icon-bubble">⏰</div>
-          <div class="advantage-text-content">
-            <h3>Суботні відпрацювання</h3>
-            <p>Пропустили урок через хворобу чи поїздку? Безкоштовно відпрацюйте пропущений матеріал щосуботи в офісі або онлайн!</p>
-          </div>
-        </div>
-
-        <div class="advantage-box">
-          <div class="advantage-icon-bubble">👥</div>
-          <div class="advantage-text-content">
-            <h3>Камерні групи 4–8 осіб</h3>
-            <p>Індивідуальна увага до кожного студента. Усі активні 100% уроку, жодного пасивного слухання.</p>
-          </div>
-        </div>
-
-        <div class="advantage-box">
-          <div class="advantage-icon-bubble">🗣️</div>
-          <div class="advantage-text-content">
-            <h3>Мовні клуби з носіями</h3>
-            <p>Регулярні Speaking Clubs, кіноперегляди та дискусії для зняття мовного бар'єру в дружній невимушеній атмосфері.</p>
-          </div>
-        </div>
-
-        <div class="advantage-box">
-          <div class="advantage-icon-bubble">💻</div>
-          <div class="advantage-text-content">
-            <h3>Особистий кабінет студента</h3>
-            <p>Зручний онлайн-кабінет для перегляду розкладу, домашніх завдань, балансу та контролю успішності.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ПОДАРУНКОВИЙ СЕРТИФІКАТ ================= -->
-  <section class="gift-section">
-    <div class="container">
-      <div class="gift-card">
-        <div class="gift-image-wrap">
-          <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c10ba2189701000f3b860a_optimized_1182_c1182x1098-0x0" alt="Подарунковий сертифікат Перші Київські Курси">
-        </div>
-        <div class="gift-content">
-          <span class="gift-badge">🎁 Ідеальний подарунок</span>
-          <h2 class="gift-title">Знання — що може бути краще!</h2>
-          <p class="gift-desc">
-            Подаруйте рідним або друзям можливість відкрити світ, вивчити омріяну іноземну мову та здобути впевненість у спілкуванні. Сертифікат діє на будь-який курс та індивідуальні заняття.
-          </p>
-          <button class="btn btn-accent btn-lg" onclick="openModal('Замовлення подарункового сертифіката')">
-            Замовити подарунковий сертифікат
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= РЕАЛЬНІ ВІДГУКИ ================= -->
-  <section id="reviews" class="reviews-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">💬 Відгуки</span>
-        <h2 class="section-title">Історії успіху наших студентів та батьків</h2>
-        <p class="section-subtitle">
-          Щирі слова вдячності від тих, хто досяг своєї мовної мети разом із Першими Київськими Курсами.
-        </p>
-      </div>
-
-      <!-- Карусель відгуків -->
-      <div class="reviews-carousel-wrapper">
-        <button class="reviews-arrow reviews-arrow-prev" id="reviewsCarouselPrev" aria-label="Попередній відгук">
-          ‹
-        </button>
-
-        <div class="reviews-carousel-viewport" id="reviewsCarouselViewport">
-          <div class="reviews-carousel-track" id="reviewsCarouselTrack">
-
-            <div class="review-carousel-slide">
-              <div class="review-card">
-                <div class="review-stars">★★★★★</div>
-                <p class="review-quote">
-                  «Як каже моя донька, що власне італійська дуже надихаюча мова, але я би додала, що багато залежить від викладача. Те, що на Київських курсах є особлива енергетика — це факт, тому що вона створювалася з любов'ю! Пані Ольга — дивовижно світла та енергійна людина. Донька закохалася в мову одразу!»
-                </p>
-                <div class="review-author-row">
-                  <div class="review-avatar">ОО</div>
-                  <div>
-                    <div class="review-author-name">Олена Осадчук</div>
-                    <div class="review-author-info">мама студентки відділення італійської мови</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="review-carousel-slide">
-              <div class="review-card">
-                <div class="review-stars">★★★★★</div>
-                <p class="review-quote">
-                  «Зараз проходжу курс іспанської мови, можу сказати, що це одні з кращих курсів, на яких я була. Подобається те, що невеликі групи і є змога займатися офлайн та онлайн. Дуже подобається підхід нашого викладача Катерини, особливо те, що вона робить великий акцент на розмовні теми!»
-                </p>
-                <div class="review-author-row">
-                  <div class="review-avatar">ЮХ</div>
-                  <div>
-                    <div class="review-author-name">Юлія Хабенюк</div>
-                    <div class="review-author-info">студентка базової групи іспанської мови</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="review-carousel-slide">
-              <div class="review-card">
-                <div class="review-stars">★★★★★</div>
-                <p class="review-quote">
-                  «I really like First Kyiv Courses! After just one month of study, I felt that my English grew up, especially grammar that was pretty weak before. I can totally recommend you to all people who are looking for high-quality English courses in Kamianets!»
-                </p>
-                <div class="review-author-row">
-                  <div class="review-avatar">DV</div>
-                  <div>
-                    <div class="review-author-name">Denys Vovk</div>
-                    <div class="review-author-info">студент дорослої групи General English</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="review-carousel-slide">
-              <div class="review-card">
-                <div class="review-stars">★★★★★</div>
-                <p class="review-quote">
-                  «Взаємно дякуємо всій чудовій команді супер-вожатих! Вже вдруге ми з вами у літньому таборі English Summer Camp і вдруге позитивні емоції переповнюють! Дякуємо за драйв, щирість, любов до дітей та класно спланований відпочинок!»
-                </p>
-                <div class="review-author-row">
-                  <div class="review-avatar">ДГ</div>
-                  <div>
-                    <div class="review-author-name">Діана Гнаб</div>
-                    <div class="review-author-info">мама учасниці English Summer Camp</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="review-carousel-slide">
-              <div class="review-card">
-                <div class="review-stars">★★★★★</div>
-                <p class="review-quote">
-                  «Безмежно вдячна за гарну англійську, дитині завжди було неймовірно цікаво ходити на уроки. Віолетта отримала величезний запас слів та впевнено заговорила на рівні свого віку. Щиро дякую Першим Київським Курсам!»
-                </p>
-                <div class="review-author-row">
-                  <div class="review-avatar">КС</div>
-                  <div>
-                    <div class="review-author-name">Катерина Сергієнко</div>
-                    <div class="review-author-info">мама студентки групи «Англійська для дошкільнят»</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="review-carousel-slide">
-              <div class="review-card">
-                <div class="review-stars">★★★★★</div>
-                <p class="review-quote">
-                  «I consider these Courses to be very useful. We practice all 4 basic skills: listening, reading, writing, and speaking. Good balance between grammar and communicative practice, interesting topics and supportive atmosphere.»
-                </p>
-                <div class="review-author-row">
-                  <div class="review-avatar">RK</div>
-                  <div>
-                    <div class="review-author-name">Roman Kotyk</div>
-                    <div class="review-author-info">студент базової групи англійської мови</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <button class="reviews-arrow reviews-arrow-next" id="reviewsCarouselNext" aria-label="Наступний відгук">
-          ›
-        </button>
-      </div>
-
-      <!-- Індикатори-крапки для каруселі -->
-      <div class="reviews-carousel-dots" id="reviewsCarouselDots"></div>
-    </div>
-  </section>
-
-  <!-- ================= ЧАСТІ ЗАПИТАННЯ (FAQ) ================= -->
-  <section id="faq" class="faq-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">❓ Запитання & Відповіді</span>
-        <h2 class="section-title">Часті запитання (FAQ)</h2>
-        <p class="section-subtitle">
-          Усе, що потрібно знати про організацію навчання, підручники, оплату та відпрацювання занять.
-        </p>
-      </div>
-
-      <div class="faq-list">
-
-        <div class="faq-item active">
-          <div class="faq-question">
-            <span>Як дізнатися свій точний рівень володіння мовою?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Перед початком занять ми проводимо безкоштовне тестування. Ви можете пройти експрес-тест на нашому сайті або завітати на безкоштовну зустріч із методистом. Офлайн-тестування включає письмовий тест та усну співбесіду, що дає змогу підібрати ідеальну за рівнем та віком групу.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Що робити, якщо я пропустив заняття через поїздку чи хворобу?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Ви маєте можливість підключитися онлайн у реальному часі зі своєю групою. Якщо такої змоги не було — щосуботи в наших філіях проводяться безкоштовні відпрацювання! Викладач передасть завдання з пропущеним матеріалом черговому вчителю для індивідуального опрацювання.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>За якими навчальними матеріалами та підручниками проходить навчання?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Ми працюємо виключно з оригінальними підручниками провідних британських та світових видавництв: <strong>Oxford University Press, Cambridge University Press, Pearson Longman, Macmillan та Express Publishing</strong>. Додатково застосовуємо автентичні аудіо, відеоматеріали та інтернет-ресурси.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Як здійснюється оплата за навчання?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Сума до сплати за поточний місяць залежить від кількості занять (8 або 9 за календарем). Сплатити можна через Приват24 (погашення заборгованості за реквізитами), карткою Visa/Mastercard будь-якого банку, через термінали або касу банку до початку першого заняття в місяці.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Що таке особистий кабінет студента ПКК?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Кожен студент ПКК має доступ до особистого кабінету, де можна переглядати розклад занять, одержувати домашні завдання, бачити коментарі викладача та контролювати стан оплат. Логін та пароль надає наш адміністратор після зарахування.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Чи видається офіційний сертифікат після закінчення курсу?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Так! Усі студенти, які успішно склали фінальне тестування за програмою курсу, одержують офіційний сертифікат за шкалою CEFR (Загальноєвропейські компетенції володіння іноземною мовою) із зазначенням досягнутого рівня від A1 до C1.
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ЛОКАЦІЇ ТА КОНТАКТИ У КАМ'ЯНЦІ-ПОДІЛЬСЬКОМУ ================= -->
-  <section id="contacts" class="contacts-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">📍 Наші адреси</span>
-        <h2 class="section-title">Чекаємо вас на заняттях у Кам'янці-Подільському</h2>
-        <p class="section-subtitle">
-          Оберіть зручну для вас локацію, зателефонуйте або залиште заявку — і ми зв'яжемося з вами протягом 15 хвилин.
-        </p>
-      </div>
-
-      <div class="contacts-grid">
-        
-        <!-- Ліва колонка: Адреси філій -->
-        <div class="branch-cards-list">
-          
-          <div class="branch-card">
-            <div class="branch-icon">🏢</div>
-            <div class="branch-info">
-              <h3>Філія №1: вул. Симона Петлюри, 16</h3>
-              <p>Головний офіс, дитячі та підліткові групи, розмовні клуби. Зручний доїзд з будь-якого куточка міста.</p>
-              <a href="tel:+380673816438" class="branch-phone-link">
-                📞 (067) 38 164 38
-              </a>
-            </div>
-          </div>
-
-          <div class="branch-card">
-            <div class="branch-icon">🏫</div>
-            <div class="branch-info">
-              <h3>Філія №2: вул. Героїв Маріуполя, 4-м</h3>
-              <p>Сучасні аудиторії, підготовка до НМТ та міжнародних іспитів IELTS/TOEFL, корпоративне навчання.</p>
-              <a href="tel:+380688829988" class="branch-phone-link">
-                📞 (068) 88 299 88
-              </a>
-            </div>
-          </div>
-
-          <div class="branch-card">
-            <div class="branch-icon">🚗</div>
-            <div class="branch-info">
-              <h3>Філія №3: вул. Данила Галицького, 3-А</h3>
-              <p>У дворі автомобільної школи ТСОУ: локація для суботніх відпрацювань та спеціальних інтенсивів.</p>
-              <a href="tel:+380673816438" class="branch-phone-link">
-                📞 (067) 38 164 38
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Права колонка: Форма швидкої заявки -->
-        <div class="contact-form-card">
-          <h3>Швидкий запис на консультацію</h3>
-          <p>Залиште контактні дані для безкоштовного тестування або підбору зручного розкладу:</p>
-
-          <form onsubmit="handleFormSubmit(event)">
-            <input type="hidden" name="course" id="formDirectCourse" value="Загальна консультація">
-
-            <div class="form-group">
-              <label for="clientNameInput">Ваше ім'я:</label>
-              <input type="text" id="clientNameInput" class="form-control" placeholder="Олександр або Марія" required>
-            </div>
-
-            <div class="form-group">
-              <label for="clientPhoneInput">Номер телефону:</label>
-              <input type="tel" id="clientPhoneInput" class="form-control" placeholder="+38 (067) 000-00-00" required>
-            </div>
-
-            <div class="form-group">
-              <label for="clientLanguageSelect">Оберіть мову або ціль:</label>
-              <select id="clientLanguageSelect" class="form-control">
-                <option value="Англійська мова">Англійська мова</option>
-                <option value="Підготовка до НМТ/ЗНО">Підготовка до НМТ / ЗНО</option>
-                <option value="IELTS / TOEFL">IELTS / TOEFL</option>
-                <option value="Польська мова">Польська мова</option>
-                <option value="Німецька мова">Німецька мова</option>
-                <option value="Італійська мова">Італійська мова</option>
-                <option value="Іспанська мова">Іспанська мова</option>
-                <option value="Paddington (2-6 років)">Простір Paddington (2-6 років)</option>
-                <option value="English Summer Camp">English Summer Camp</option>
-              </select>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-              Надіслати заявку 🚀
+          <div class="hero__cta" data-hero-fade>
+            <button class="pill-btn pill-btn--blue" data-open-modal="Запис на безкоштовне тестування" data-interest="Тестування" data-magnetic>
+              <span>Безкоштовний тест</span><i class="pill-btn__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></i>
             </button>
+            <a href="#contacts" class="pill-btn pill-btn--white">Контакти</a>
+          </div>
+        </div>
+
+        <div class="hero__people" data-hero-fade>
+          <div class="avatars">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca213704743a000f667a5c_optimized_1669_c1476x2210-96x118.webp" alt="" loading="lazy">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21dbf033a7000f25c55f_optimized_1669_c1636x2450-19x29.webp" alt="" loading="lazy">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65dded541d37b5000e5fdbea_optimized_1920_c1920x2560-0x0.webp" alt="" loading="lazy">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65cf54f1ec461b000e77c7d9_optimized_1920_c1761x2638-79x77.webp" alt="" loading="lazy">
+          </div>
+          <span class="hero__people-label">Випускників <b>+<span data-counter="5500">0</span></b></span>
+        </div>
+
+        <div class="hero__cards">
+          <a href="#why" class="gcard" data-hero-card data-glare>
+            <span class="gcard__go" aria-hidden="true">↗</span>
+            <span class="gcard__lock" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9cc3ea"/></linearGradient></defs><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="url(#gl)" stroke-width="6" stroke-linecap="round"/><rect x="12" y="28" width="40" height="30" rx="10" fill="url(#gl)" opacity=".9"/><path d="M24 43l6 6 11-12" fill="none" stroke="#1f6bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="gcard__body"><span class="tag">TKT ESOL Cambridge</span><b>Сертифіковані викладачі</b></span>
+          </a>
+          <a href="./paddington.html" class="gcard gcard--white" data-hero-card data-glare>
+            <span class="gcard__go" aria-hidden="true">↗</span>
+            <span class="orb" aria-hidden="true"></span>
+            <b>Садочок Paddington</b>
+            <small>Англомовний простір для малечі 2–6 років</small>
+          </a>
+          <a href="#pricing" class="gcard" data-hero-card data-glare>
+            <span class="gcard__go" aria-hidden="true">↗</span>
+            <span class="gcard__big"><span data-counter="27">0</span><sup>р.</sup></span>
+            <small>досвіду викладання за міжнародними стандартами</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" id="marquee" aria-label="Привітання різними мовами">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Hello</span><i>✦</i><span class="serif">Guten Tag</span><i>✦</i><span>Dzień dobry</span><i>✦</i><span class="serif">Buongiorno</span><i>✦</i><span>¡Hola!</span><i>✦</i><span class="serif">你好</span><i>✦</i><span>Привіт</span><i>✦</i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Hello</span><i>✦</i><span class="serif">Guten Tag</span><i>✦</i><span>Dzień dobry</span><i>✦</i><span class="serif">Buongiorno</span><i>✦</i><span>¡Hola!</span><i>✦</i><span class="serif">你好</span><i>✦</i><span>Привіт</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ЦИФРИ ============ -->
+    <section class="stats" aria-label="Школа в цифрах">
+      <i class="blob blob--2" aria-hidden="true"></i>
+      <div class="container">
+        <div class="stats__grid">
+          <article class="stat stat--big" data-reveal data-glare>
+            <span class="stat__kicker">since 1999</span>
+            <b class="stat__num"><span data-counter="27">0</span><sup>років</sup></b>
+            <p>Перші, хто приніс у місто креативне вивчення мов. Тут вчилися батьки — тепер приводять дітей.</p>
+            <svg class="stat__wave" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C60 90 70 40 130 46 S220 100 270 70 S350 10 400 20 L400 120 L0 120Z"/><path class="stat__wave-line" d="M0 90 C60 90 70 40 130 46 S220 100 270 70 S350 10 400 20"/></svg>
+          </article>
+          <article class="stat" data-reveal data-glare>
+            <span class="stat__kicker">мови</span>
+            <b class="stat__num"><span data-counter="5">0</span></b>
+            <div class="stat__flags" aria-label="Англійська, німецька, польська, італійська, іспанська">
+              <i style="--a:#1f3fff;--b:#e3242b">EN</i><i style="--a:#1b1b1b;--b:#ffce00">DE</i><i style="--a:#dc143c;--b:#f5f5f5">PL</i><i style="--a:#009246;--b:#ce2b37">IT</i><i style="--a:#c60b1e;--b:#ffc400">ES</i>
+            </div>
+          </article>
+          <article class="stat" data-reveal data-glare>
+            <span class="stat__kicker">викладачів у команді</span>
+            <b class="stat__num"><span data-counter="9">0</span></b>
+            <div class="stat__faces">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca213704743a000f667a5c_optimized_1669_c1476x2210-96x118.webp" alt="" loading="lazy">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21dbf033a7000f25c55f_optimized_1669_c1636x2450-19x29.webp" alt="" loading="lazy">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65dded541d37b5000e5fdbea_optimized_1920_c1920x2560-0x0.webp" alt="" loading="lazy">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65cf54f1ec461b000e77c7d9_optimized_1920_c1761x2638-79x77.webp" alt="" loading="lazy">
+              <span>TKT</span>
+            </div>
+          </article>
+          <article class="stat stat--blue" data-reveal data-glare>
+            <span class="stat__kicker">рейтинг Google</span>
+            <b class="stat__num">4.8</b>
+            <span class="stat__stars" aria-hidden="true">★★★★★</span>
+            <small>за відгуками студентів і батьків</small>
+          </article>
+          <article class="stat stat--wide" data-reveal data-glare>
+            <span class="stat__kicker">формати</span>
+            <ul class="stat__tags">
+              <li>Групи 5–10</li><li>Міні-групи 2–4</li><li>1 на 1</li><li>Онлайн</li><li>Офлайн</li><li>Мовні клуби</li><li>Summer Camp</li><li>НМТ</li><li>Cambridge</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="books" data-reveal>
+          <span class="books__label">Навчаємо за оригінальними підручниками</span>
+          <div class="books__view"><div class="books__track">
+            <div class="books__group"><b>Oxford</b><i>✦</i><b class="serif">Cambridge</b><i>✦</i><b>Pearson</b><i>✦</i><b class="serif">Macmillan</b><i>✦</i><b>Express Publishing</b><i>✦</i><b class="serif">Longman</b><i>✦</i></div>
+            <div class="books__group" aria-hidden="true"><b>Oxford</b><i>✦</i><b class="serif">Cambridge</b><i>✦</i><b>Pearson</b><i>✦</i><b class="serif">Macmillan</b><i>✦</i><b>Express Publishing</b><i>✦</i><b class="serif">Longman</b><i>✦</i></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПРОГРАМИ (BENTO) ============ -->
+    <section class="section programs" id="programs" data-bg-num="01">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow" data-reveal>01 — Програми</span>
+          <h2 class="section-title" data-split>Навчання для кожного <em class="serif">віку й мети</em></h2>
+          <p class="section-lead" data-reveal>Від перших англійських слів у 2 роки до IELTS для вступу за кордон. Підбираємо групу за рівнем і віком після безкоштовного тестування.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card card--kids bento__a" data-reveal data-spotlight>
+            <div class="card__tag">2–6 років</div>
+            <h3>Дошкільнята</h3>
+            <p>Гра, пісні, рух і занурення в мову. Групові заняття для малечі та англомовний садочок Paddington.</p>
+            <div class="card__price">від <b>240 грн</b> / 60 хв</div>
+            <a href="./paddington.html" class="card__link" data-cursor="Відкрити">Садочок Paddington <span>↗</span></a>
+            <div class="card__art card__art--balloons" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+
+          <article class="card card--school card--photo bento__b" data-reveal data-spotlight>
+            <img class="card__bg" src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac51b0b22075f4b4346b5f_optimized_1280_c1280x851-0x0.webp" alt="" loading="lazy">
+            <div class="card__tag">6–17 років</div>
+            <h3>Школярі</h3>
+            <p>Міні-групи 2–3 учні або групи 5–8 студентів. Граматика, говоріння, проєкти й мовні клуби.</p>
+            <div class="card__price">від <b>330 грн</b> / 90 хв</div>
+          </article>
+
+          <article class="card card--adults card--photo bento__c" data-reveal data-spotlight>
+            <img class="card__bg" src="https://res2.weblium.site/res/65784c26a16541000fbe2749/697b28eb9537f0b5abace35f_optimized_1280_c1280x960-0x0.webp" alt="" loading="lazy">
+            <div class="card__tag">Дорослі</div>
+            <h3>Розмовна мова для життя й кар'єри</h3>
+            <p>Парні заняття, міні-групи до 4 осіб або групи 5–10 студентів. Онлайн чи офлайн — як зручно.</p>
+            <div class="card__price">від <b>330 грн</b> / 60 хв</div>
+          </article>
+
+          <article class="card card--exam bento__d" data-reveal data-spotlight>
+            <div class="card__tag">Вступ</div>
+            <h3>НМТ / ЗНО</h3>
+            <p>Системна підготовка до тесту з англійської: алгоритми завдань, лексика, пробні тестування.</p>
+            <div class="card__price"><b>330 грн</b> / 90 хв</div>
+            <div class="card__big" aria-hidden="true">200</div>
+          </article>
+
+          <article class="card card--intl bento__e" data-reveal data-spotlight>
+            <div class="card__tag">Міжнародні іспити</div>
+            <h3>Cambridge, IELTS, TOEFL</h3>
+            <ul class="exam-list">
+              <li>IELTS</li><li>TOEFL</li><li>FCE</li><li>TKT</li><li>PET</li><li>KEY</li><li>YLE</li>
+            </ul>
+            <div class="card__price">група <b>330 грн</b> · індивідуально <b>800 грн</b> / 60 хв</div>
+          </article>
+
+          <article class="card card--solo bento__f" data-reveal data-spotlight>
+            <img class="card__side" src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65799c36f4059a000fb19f89_optimized_1920_c1613x1076-151x70.webp" alt="" loading="lazy">
+            <div class="card__tag">1 на 1</div>
+            <h3>Індивідуально</h3>
+            <p>Персональна програма, ваш темп і графік. Для дітей від 6 років і дорослих.</p>
+            <div class="card__price"><b>700 грн</b> / 60 хв</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ШЛЯХ A0 → C1 ============ -->
+    <section class="section path" id="path">
+      <i class="blob blob--1" aria-hidden="true"></i><i class="blob blob--3" aria-hidden="true"></i>
+      <div class="container">
+        <header class="section-head section-head--row">
+          <div>
+            <span class="eyebrow" data-reveal>Рівні CEFR</span>
+            <h2 class="section-title" data-split>Ваш шлях від <em class="serif">«Hello»</em> до вільної мови</h2>
+          </div>
+          <p class="section-lead path__lead" data-reveal>Шкала Ради Європи — та сама, за якою оцінюють Cambridge-іспити. Наведіть на сходинку, щоб побачити, що ви вмітимете.</p>
+        </header>
+
+        <div class="path__stage" data-path>
+          <div class="path__stairs">
+            <button class="stair" style="--h:22%;--i:0" data-level="0" aria-pressed="true"><span class="stair__code">A0</span><span class="stair__name">Starter</span></button>
+            <button class="stair" style="--h:34%;--i:1" data-level="1"><span class="stair__code">A1</span><span class="stair__name">Elementary</span></button>
+            <button class="stair" style="--h:47%;--i:2" data-level="2"><span class="stair__code">A2</span><span class="stair__name">Pre-Inter</span></button>
+            <button class="stair" style="--h:61%;--i:3" data-level="3"><span class="stair__code">B1</span><span class="stair__name">Intermediate</span></button>
+            <button class="stair" style="--h:77%;--i:4" data-level="4"><span class="stair__code">B2</span><span class="stair__name">Upper-Inter</span></button>
+            <button class="stair" style="--h:94%;--i:5" data-level="5"><span class="stair__code">C1</span><span class="stair__name">Advanced</span></button>
+            <svg class="path__flag" viewBox="0 0 40 52" aria-hidden="true"><path d="M6 50V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 5h26l-7 9 7 9H8z" fill="#1f6bff"/></svg>
+          </div>
+          <div class="path__info glass" aria-live="polite">
+            <span class="path__badge" data-path-code>A0</span>
+            <h3 data-path-title>Перші слова</h3>
+            <p data-path-text>Вітаєтеся, знайомитеся, називаєте кольори, числа й речі навколо. Ідеальний старт для малюків і тих, хто починає з нуля.</p>
+            <ul class="path__can" data-path-list>
+              <li>Привітатися й представитися</li><li>Зрозуміти прості інструкції</li><li>Прочитати й написати базові слова</li>
+            </ul>
+            <button class="btn btn--accent" data-open-modal="Визначити мій рівень" data-interest="Тестування" data-magnetic>Визначити мій рівень</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ МОВИ (горизонтальний скрол) ============ -->
+    <section class="languages" id="languages" data-hscroll data-meteors="16">
+      <div class="languages__pin">
+        <div class="container languages__head">
+          <span class="eyebrow eyebrow--light">02 — Мови</span>
+          <h2 class="section-title section-title--light">П'ять мов. <em class="serif">Один дім.</em></h2>
+        </div>
+        <div class="languages__track" data-hscroll-track>
+          <article class="lang" data-glare style="--c1:#1f3fff;--c2:#e3242b">
+            <span class="lang__hello">Hello!</span>
+            <div class="lang__body">
+              <h3>Англійська</h3>
+              <p>Головний напрям школи: від Starter до C1, НМТ та Cambridge-іспити. Мовні клуби та розмовна практика.</p>
+              <span class="lang__meta">Всі вікові групи · A0–C1</span>
+            </div>
+            <span class="lang__code">EN</span>
+          </article>
+          <article class="lang" data-glare style="--c1:#1b1b1b;--c2:#ffce00">
+            <span class="lang__hello">Hallo!</span>
+            <div class="lang__body">
+              <h3>Німецька</h3>
+              <p>Для навчання та роботи в Німеччині, Австрії, Швейцарії. Підготовка до Goethe-сертифікатів на запит.</p>
+              <span class="lang__meta">Діти та дорослі · A1–B2</span>
+            </div>
+            <span class="lang__code">DE</span>
+          </article>
+          <article class="lang" data-glare style="--c1:#dc143c;--c2:#f5f5f5">
+            <span class="lang__hello">Cześć!</span>
+            <div class="lang__body">
+              <h3>Польська</h3>
+              <p>Найшвидший старт для вступу до польських університетів та впевненого життя в Польщі.</p>
+              <span class="lang__meta">Діти та дорослі · A1–B2</span>
+            </div>
+            <span class="lang__code">PL</span>
+          </article>
+          <article class="lang" data-glare style="--c1:#009246;--c2:#ce2b37">
+            <span class="lang__hello">Ciao!</span>
+            <div class="lang__body">
+              <h3>Італійська</h3>
+              <p>Мова музики, мистецтва й кухні. Атмосферні заняття з викладачем, що живе цією мовою.</p>
+              <span class="lang__meta">Діти та дорослі · A1–B2</span>
+            </div>
+            <span class="lang__code">IT</span>
+          </article>
+          <article class="lang" data-glare style="--c1:#c60b1e;--c2:#ffc400">
+            <span class="lang__hello">¡Hola!</span>
+            <div class="lang__body">
+              <h3>Іспанська</h3>
+              <p>Акцент на розмовних темах з першого уроку. Офлайн і онлайн у невеликих групах.</p>
+              <span class="lang__meta">Підлітки та дорослі · A1–B1</span>
+            </div>
+            <span class="lang__code">ES</span>
+          </article>
+          <article class="lang lang--cta">
+            <div class="lang__body">
+              <h3>Не знаєте, з чого почати?</h3>
+              <p>Пройдіть безкоштовне тестування — методист визначить рівень і підбере групу.</p>
+              <button class="btn btn--accent btn--lg" data-open-modal="Підібрати мову та групу" data-interest="Консультація" data-magnetic>Підібрати курс</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПЕРЕВАГИ ============ -->
+    <section class="section why" id="why" data-bg-num="03">
+      <div class="container why__grid">
+        <div class="why__sticky">
+          <span class="eyebrow" data-reveal>03 — Чому ми</span>
+          <h2 class="section-title" data-split>Школа з власними <em class="serif">традиціями</em></h2>
+          <p class="section-lead" data-reveal>Перші, хто відкрив у місті креативне вивчення мов. Авторська програма, сертифіковані викладачі та атмосфера, у яку хочеться повертатися.</p>
+          <figure class="why__photo" data-reveal><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c64afedc3ff6000fa26dfa_optimized_1395_c1395x931-0x0" alt="Заняття у Перших Київських Курсах" loading="lazy" data-parallax-img></figure>
+          <div class="why__badge" data-reveal>
+            <svg viewBox="0 0 200 200" class="why__ring" aria-hidden="true">
+              <defs><path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#circlePath">since 1999 · since 1999 · since 1999 · </textPath></text>
+            </svg>
+            <b>27</b><span>років</span>
+          </div>
+        </div>
+
+        <ol class="why__list">
+          <li class="why__item" data-reveal>
+            <span class="why__num">01</span>
+            <div><h3>Викладачі з сертифікатами Cambridge</h3><p>Більшість команди пройшли 3 рівні сертифікації TKT ESOL University of Cambridge та регулярно підвищують кваліфікацію.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <span class="why__num">02</span>
+            <div><h3>Невеликі групи 5–10 студентів</h3><p>Кожен говорить на уроці, а викладач чує кожного. Для швидшого результату — міні-групи 2–4 особи.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <span class="why__num">03</span>
+            <div><h3>Онлайн або офлайн — без втрат</h3><p>Захворіли чи поїхали? Підключайтеся до своєї групи онлайн або відпрацюйте заняття в суботу.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <span class="why__num">04</span>
+            <div><h3>Оригінальні підручники</h3><p>Oxford, Cambridge, Express Publishing, Macmillan, Pearson Longman + автентичні аудіо та відео.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <span class="why__num">05</span>
+            <div><h3>Особистий кабінет студента</h3><p>Розклад, домашні завдання, відвідування й оплата — все в одному місці.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <span class="why__num">06</span>
+            <div><h3>Мовні клуби та літні табори</h3><p>Розмовна практика, English Summer Camp та події, де мова оживає поза підручником.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ЖИТТЯ ШКОЛИ ============ -->
+    <section class="section life" id="life">
+      <i class="blob blob--2" aria-hidden="true"></i><i class="blob blob--1" aria-hidden="true"></i>
+      <div class="container">
+        <header class="section-head section-head--center">
+          <span class="eyebrow" data-reveal>Атмосфера</span>
+          <h2 class="section-title" data-split>Більше, ніж <em class="serif">уроки</em></h2>
+          <p class="section-lead" data-reveal>Проєкти, мовні клуби, свята й літні табори — мова оживає там, де цікаво.</p>
+        </header>
+
+        <div class="mosaic">
+          <figure class="tile tile--a" data-reveal data-cursor="Дивитись">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/6579d736b374c4000e887493_optimized_1920_c1920x1281-0x0.webp" alt="Студенти працюють над проєктом" loading="lazy">
+            <figcaption><b>Проєктна робота</b><span>Говоримо, створюємо, презентуємо</span></figcaption>
+          </figure>
+          <figure class="tile tile--b" data-reveal data-cursor="Дивитись">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac5356b22075f4b434731f_optimized_960_c960x1280-0x0.webp" alt="Літній табір на екскурсії" loading="lazy">
+            <figcaption><b>English Summer Camp</b><span>Мова на канікулах</span></figcaption>
+          </figure>
+          <div class="tile tile--quote" data-reveal>
+            <span class="tile__mark" aria-hidden="true">♥</span>
+            <span class="tile__kicker">Історія з команди</span>
+            <p>Юлія колись була студенткою Курсів — тепер викладає тут і довіряє школі власних дітей.</p>
+            <span class="tile__who"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65dded541d37b5000e5fdbea_optimized_1920_c1920x2560-0x0.webp" alt="" loading="lazy"><b>Юлія Зозуляк</b> · викладачка</span>
+          </div>
+          <figure class="tile tile--c" data-reveal data-cursor="Дивитись">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/657f6a28286f8a000e39b70d_optimized" alt="Група студентів у класі" loading="lazy">
+            <figcaption><b>Мовні клуби</b><span>Розмовна практика без страху</span></figcaption>
+          </figure>
+          <figure class="tile tile--d" data-reveal data-cursor="Дивитись">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/6641d8e3587eb5b25b877847_optimized_1000_c1000x667-0x0" alt="Ювілейне видання школи" loading="lazy">
+            <figcaption><b>Свята й традиції</b><span>25 років разом — і далі</span></figcaption>
+          </figure>
+          <div class="tile tile--clubs" data-reveal>
+            <span class="tile__kicker">Поза уроками</span>
+            <ul>
+              <li><i>💬</i>Speaking club</li>
+              <li><i>☀️</i>Summer camp</li>
+              <li><i>🎉</i>Свята школи</li>
+              <li><i>💻</i>Онлайн-кабінет</li>
+            </ul>
+          </div>
+          <figure class="tile tile--e" data-reveal data-cursor="Дивитись">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac4f3db22075f4b4346104_optimized_1280_c1280x851-0x0.webp" alt="Заняття для дошкільнят" loading="lazy">
+            <figcaption><b>Від 2 років</b><span>Гра, рух і перші слова</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КОМАНДА ============ -->
+    <section class="section team" id="team" data-bg-num="04">
+      <div class="container">
+        <header class="section-head section-head--row">
+          <div>
+            <span class="eyebrow" data-reveal>04 — Команда</span>
+            <h2 class="section-title" data-split>Люди, які <em class="serif">запалюють</em> мову</h2>
+          </div>
+          <div class="slider-nav" data-reveal>
+            <button class="slider-btn" data-team-prev aria-label="Попередній викладач"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="slider-btn" data-team-next aria-label="Наступний викладач"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </header>
+      </div>
+
+      <div class="team__track" data-team-track data-cursor="Тягни">
+        <article class="person person--lead" style="--hue:12">
+          <div class="person__photo" data-initials="ІЯ"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca20b304743a000f6678f0_optimized_1669_c1574x2357-71x54.webp" alt="Ірина Ярема" loading="lazy" decoding="async"></div>
+          <span class="person__role">Засновниця та керівниця</span>
+          <h3>Ірина Ярема</h3>
+          <p>Понад 25 років розвиває освіту міста. Створила школу з авторською програмою та садочок Paddington.</p>
+          <blockquote>Успіх — у професіоналізмі та постійному розвитку.</blockquote>
+        </article>
+        <article class="person" style="--hue:228">
+          <div class="person__photo" data-initials="ОГ"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca213704743a000f667a5c_optimized_1669_c1476x2210-96x118.webp" alt="Ольга Груднєва" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська, італійська · заступниця з навчальної частини</span>
+          <h3>Ольга Груднєва</h3>
+          <p>16 років стажу. Магістр КПНУ ім. Огієнка, 3 рівні TKT ESOL Cambridge.</p>
+          <blockquote>A teacher takes a hand, opens a mind, and touches a heart.</blockquote>
+        </article>
+        <article class="person" style="--hue:160">
+          <div class="person__photo" data-initials="ІД"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21dbf033a7000f25c55f_optimized_1669_c1636x2450-19x29.webp" alt="Ірина Дубілей" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська · підлітки, дорослі, НМТ</span>
+          <h3>Ірина Дубілей</h3>
+          <p>23 роки стажу. Магістр, 3 рівні TKT ESOL Cambridge, підготовка до спеціспитів.</p>
+          <blockquote>Your personality creates your reality.</blockquote>
+        </article>
+        <article class="person" style="--hue:280">
+          <div class="person__photo" data-initials="ЮЗ"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65dded541d37b5000e5fdbea_optimized_1920_c1920x2560-0x0.webp" alt="Юлія Зозуляк" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська мова</span>
+          <h3>Юлія Зозуляк</h3>
+          <p>21 рік стажу. Колись студентка Курсів — тепер викладачка, яка довіряє школі власних дітей.</p>
+          <blockquote>Роби те, у що закоханий, — тоді зможеш усе.</blockquote>
+        </article>
+        <article class="person" style="--hue:40">
+          <div class="person__photo" data-initials="ЮП"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21c69d2c1b000ea141b2_optimized_1669_c1636x2450-17x13.webp" alt="Юлія Павлуцька" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська та німецька</span>
+          <h3>Юлія Павлуцька</h3>
+          <p>13 років стажу. 3 рівні TKT ESOL Cambridge. Мотивація та орієнтація на результат.</p>
+          <blockquote>There is always a chance to make things right.</blockquote>
+        </article>
+        <article class="person" style="--hue:340">
+          <div class="person__photo" data-initials="НС"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca20c331959f000fb3ad74_optimized_1669_c1669x2500-0x0.webp" alt="Наталія Сіра" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська · діти та підлітки</span>
+          <h3>Наталія Сіра</h3>
+          <p>10 років стажу. Магістр філології, сертифікат TKT. Новітні технології на кожному уроці.</p>
+          <blockquote>Найкращі результати відчутні саме з дітьми.</blockquote>
+        </article>
+        <article class="person" style="--hue:200">
+          <div class="person__photo" data-initials="ТК"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65cf5714ec461b000e77ce8f_optimized_854_c837x1254-8x8.webp" alt="Тетяна Качаєва" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська мова</span>
+          <h3>Тетяна Качаєва</h3>
+          <p>10 років стажу. Викладачка англійської та німецької, TKT ESOL Cambridge.</p>
+          <blockquote>You can!</blockquote>
+        </article>
+        <article class="person" style="--hue:0">
+          <div class="person__photo" data-initials="АХ"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65cf54f1ec461b000e77c7d9_optimized_1920_c1761x2638-79x77.webp" alt="Анна Харовська" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська та китайська</span>
+          <h3>Анна Харовська</h3>
+          <p>8 років стажу. Магістр КНУ ім. Шевченка, 3 рівні TKT ESOL Cambridge.</p>
+          <blockquote>I touch the future. I teach.</blockquote>
+        </article>
+        <article class="person" style="--hue:100">
+          <div class="person__photo" data-initials="ЛО"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65d4969ab726fc000effbe62_optimized_1202_c1036x1551-77x128.webp" alt="Лілія Олійник" loading="lazy" decoding="async"></div>
+          <span class="person__role">Англійська мова</span>
+          <h3>Лілія Олійник</h3>
+          <p>Філологиня, сертифікат CEFR B2 English &amp; Culture Studies. Сучасний творчий підхід.</p>
+          <blockquote>Love what you do and do what you love.</blockquote>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ЦІНИ ============ -->
+    <section class="section pricing" id="pricing" data-bg-num="05">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <span class="eyebrow" data-reveal>05 — Вартість</span>
+          <h2 class="section-title" data-split>Прозорі ціни <em class="serif">без сюрпризів</em></h2>
+          <p class="section-lead" data-reveal>Оплата щомісяця за фактичною кількістю занять — 8 або 9 за календарем.</p>
+        </header>
+
+        <div class="tabs" role="tablist" data-tabs data-reveal>
+          <span class="tabs__pill" data-tabs-pill></span>
+          <button role="tab" aria-selected="true" data-tab="kids">Дошкільнята</button>
+          <button role="tab" aria-selected="false" data-tab="school">Школярі</button>
+          <button role="tab" aria-selected="false" data-tab="adults">Дорослі</button>
+          <button role="tab" aria-selected="false" data-tab="exams">НМТ та іспити</button>
+          <button role="tab" aria-selected="false" data-tab="solo">Індивідуальні</button>
+        </div>
+
+        <div class="price-panels" data-reveal>
+          <div class="price-panel is-active" data-panel="kids" role="tabpanel">
+            <article class="price" data-glare>
+              <span class="price__kind">Групові заняття дошкільнят</span>
+              <div class="price__sum"><b>240</b> грн <small>/ 60 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--dark" data-open-modal="Групові заняття дошкільнят" data-interest="Дошкільнята">Записатися</button>
+            </article>
+            <article class="price price--featured" data-glare data-beam>
+              <span class="price__badge">Paddington</span>
+              <span class="price__kind">Група неповного дня 2–6 років</span>
+              <div class="price__sum"><b>680</b> грн <small>/ день</small></div>
+              <p>Англійська, розвиток за віком, арт-класи, підготовка до школи, дитячий фітнес, логоритміка</p>
+              <a class="btn btn--accent" href="./paddington.html">Детальніше про садочок</a>
+            </article>
+          </div>
+
+          <div class="price-panel" data-panel="school" role="tabpanel">
+            <article class="price" data-glare>
+              <span class="price__kind">Міні-групи · 2–3 студенти</span>
+              <div class="price__sum"><b>400</b> грн <small>/ 60 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--dark" data-open-modal="Міні-група для школярів" data-interest="Школярі">Записатися</button>
+            </article>
+            <article class="price price--featured" data-glare data-beam>
+              <span class="price__badge">Популярне</span>
+              <span class="price__kind">Групові заняття · 5–8 студентів</span>
+              <div class="price__sum"><b>330</b> грн <small>/ 90 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--accent" data-open-modal="Група для школярів" data-interest="Школярі">Записатися</button>
+            </article>
+          </div>
+
+          <div class="price-panel" data-panel="adults" role="tabpanel">
+            <article class="price" data-glare>
+              <span class="price__kind">Парні заняття · 2–3 студенти</span>
+              <div class="price__sum"><b>400</b> грн <small>/ 60 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--dark" data-open-modal="Парні заняття для дорослих" data-interest="Дорослі">Записатися</button>
+            </article>
+            <article class="price" data-glare>
+              <span class="price__kind">Міні-група · 4 студенти</span>
+              <div class="price__sum"><b>330</b> грн <small>/ 60 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--dark" data-open-modal="Міні-група для дорослих" data-interest="Дорослі">Записатися</button>
+            </article>
+            <article class="price price--featured" data-glare data-beam>
+              <span class="price__badge">Найвигідніше</span>
+              <span class="price__kind">Групові заняття · 5–10 студентів</span>
+              <div class="price__sum"><b>330</b> грн <small>/ 90 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--accent" data-open-modal="Група для дорослих" data-interest="Дорослі">Записатися</button>
+            </article>
+          </div>
+
+          <div class="price-panel" data-panel="exams" role="tabpanel">
+            <article class="price price--featured" data-glare data-beam>
+              <span class="price__badge">Вступ 2027</span>
+              <span class="price__kind">Групова підготовка до НМТ</span>
+              <div class="price__sum"><b>330</b> грн <small>/ 90 хв</small></div>
+              <p>Англійська мова: граматика, лексика, тренування тестових форматів</p>
+              <button class="btn btn--accent" data-open-modal="Підготовка до НМТ" data-interest="НМТ">Записатися</button>
+            </article>
+            <article class="price" data-glare>
+              <span class="price__kind">Групова підготовка до міжнародних іспитів</span>
+              <div class="price__sum"><b>330</b> грн <small>/ 60 хв</small></div>
+              <p>IELTS, TOEFL, FCE, TKT, PET, KEY, YLE та інші</p>
+              <button class="btn btn--dark" data-open-modal="Міжнародні іспити" data-interest="Іспити">Записатися</button>
+            </article>
+          </div>
+
+          <div class="price-panel" data-panel="solo" role="tabpanel">
+            <article class="price" data-glare>
+              <span class="price__kind">Індивідуально · іноземні мови 6+</span>
+              <div class="price__sum"><b>700</b> грн <small>/ 60 хв</small></div>
+              <p>Англійська, німецька, польська, італійська</p>
+              <button class="btn btn--dark" data-open-modal="Індивідуальні заняття" data-interest="Індивідуально">Записатися</button>
+            </article>
+            <article class="price price--featured" data-glare data-beam>
+              <span class="price__badge">Максимум уваги</span>
+              <span class="price__kind">Індивідуально · міжнародні іспити</span>
+              <div class="price__sum"><b>800</b> грн <small>/ 60 хв</small></div>
+              <p>IELTS, TOEFL, FCE, TKT, PET, KEY, YLE та інші</p>
+              <button class="btn btn--accent" data-open-modal="Індивідуальна підготовка до іспиту" data-interest="Іспити">Записатися</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Подарунковий сертифікат -->
+        <div class="gift" data-reveal data-tilt>
+          <figure class="gift__photo">
+            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65c10ba2189701000f3b860a_optimized_1182_c1182x1098-0x0" alt="Подарунковий сертифікат Перших Київських Курсів" loading="lazy">
+          </figure>
+          <div class="gift__text">
+            <h3>Шукаєте ідеальний подарунок?</h3>
+            <p>Подарунковий сертифікат діє на всі рівні та види навчання: англійська, німецька, польська, італійська. В електронному або друкованому вигляді, термін дії — 1 рік.</p>
+            <button class="btn btn--accent" data-open-modal="Замовити подарунковий сертифікат" data-interest="Сертифікат" data-magnetic>Замовити сертифікат</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ЯК СТАТИ СТУДЕНТОМ ============ -->
+    <section class="section steps" id="steps" data-meteors="12" data-spot>
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow eyebrow--light" data-reveal>06 — Старт</span>
+          <h2 class="section-title section-title--light" data-split>П'ять кроків до <em class="serif">першого уроку</em></h2>
+        </header>
+        <ol class="steps__list" data-steps>
+          <span class="steps__line" aria-hidden="true"><span data-steps-fill></span></span>
+          <li><span class="steps__dot">1</span><h3>Тестування</h3><p>Безкоштовно визначаємо рівень онлайн або з методистом.</p></li>
+          <li><span class="steps__dot">2</span><h3>Перше заняття</h3><p>Приходите до підібраної групи та знайомитеся з викладачем.</p></li>
+          <li><span class="steps__dot">3</span><h3>Комфорт</h3><p>Переконуєтеся, що атмосфера й темп вам підходять.</p></li>
+          <li><span class="steps__dot">4</span><h3>Кабінет</h3><p>Отримуєте доступ до особистого кабінету студента.</p></li>
+          <li><span class="steps__dot">5</span><h3>Welcome!</h3><p>Вітаємо в команді Перших Київських Курсів.</p></li>
+        </ol>
+        <div class="steps__cta" data-reveal>
+          <button class="btn btn--accent btn--lg" data-open-modal="Безкоштовне тестування рівня" data-interest="Тестування" data-magnetic>Пройти безкоштовне тестування</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PADDINGTON PROMO ============ -->
+    <section class="kids-promo" id="paddington">
+      <div class="container">
+        <a href="./paddington.html" class="kids-promo__card" data-cursor="Відкрити" data-reveal>
+          <div class="kids-promo__bubbles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="kids-promo__text">
+            <span class="kids-promo__eyebrow">Новий формат · 2–6 років</span>
+            <h2>Paddington — перший англомовний садочок у Кам'янці</h2>
+            <p>Двомовні малюки, які навіть думають англійською. Арт-студії, фітнес, логоритміка та підготовка до школи.</p>
+            <span class="kids-promo__go">Відкрити сторінку садочка <b>↗</b></span>
+          </div>
+          <div class="kids-promo__visual">
+            <figure class="kids-promo__photo"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac4f3db22075f4b4346104_optimized_1280_c1280x851-0x0.webp" alt="Заняття для дошкільнят" loading="lazy"></figure>
+            <div class="kids-promo__letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ ВІДГУКИ ============ -->
+    <section class="section reviews" id="reviews" data-bg-num="07">
+      <div class="container">
+        <header class="section-head section-head--row">
+          <div>
+            <span class="eyebrow" data-reveal>07 — Відгуки</span>
+            <h2 class="section-title" data-split>Говорять <em class="serif">наші студенти</em></h2>
+          </div>
+          <a class="google-score" href="https://maps.app.goo.gl/UQ68QSyd8jJ5AJp77" target="_blank" rel="noopener" data-reveal>
+            <b>4,8</b>
+            <span><i aria-hidden="true">★★★★★</i>24 відгуки на Google Maps</span>
+          </a>
+        </header>
+
+        <div class="reviews__grid">
+          <figure class="review" data-reveal>
+            <blockquote>На Перших Київських Курсах я навчаюсь уже 4-й рік. Викладачі добре пояснюють, заняття цікаві та зрозумілі. Відчуваю, що мій рівень знань покращується.</blockquote>
+            <figcaption><span class="review__ava">PD</span><b>Poly Drebet</b><small>Google · ★★★★★</small></figcaption>
+          </figure>
+          <figure class="review review--accent" data-reveal>
+            <blockquote>Курси з моєю родиною вже багато років. Я тут вчилася, потім зрозуміла, що хочу бути вчителем англійської, і після університету прийшла сюди працювати. А зараз довіряю Курсам своїх дітей.</blockquote>
+            <figcaption><span class="review__ava">ЮЗ</span><b>Юлія Зозуляк</b><small>Google · ★★★★★</small></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <blockquote>Заняття проходять спокійно й без напруги, матеріал пояснюють доступно. Подобається, що багато уваги приділяють практиці.</blockquote>
+            <figcaption><span class="review__ava">SM</span><b>Sofia Mosendz</b><small>Google · ★★★★★</small></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <blockquote>Проходжу курс іспанської — одні з кращих курсів, на яких я була. Невеликі групи, можна займатися офлайн та онлайн, багато розмовних тем.</blockquote>
+            <figcaption><span class="review__ava">ЮХ</span><b>Юлія Хабенюк</b><small>група іспанської мови</small></figcaption>
+          </figure>
+          <figure class="review review--dark" data-reveal>
+            <blockquote>After just one month of study, I felt that my English grew up. I can totally recommend First Kyiv Courses to everyone who is still looking for English courses.</blockquote>
+            <figcaption><span class="review__ava">DV</span><b>Denys Vovk</b><small>доросла група</small></figcaption>
+          </figure>
+          <figure class="review" data-reveal>
+            <blockquote>За 3 роки отримала величезний багаж знань, без якого не уявляю свого життя. Друзі-одногрупники, прекрасні викладачі та адміністрація!</blockquote>
+            <figcaption><span class="review__ava">ОП</span><b>Олександра Пасічко</b><small>група підготовки до ЗНО</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" data-bg-num="08">
+      <div class="container faq__grid">
+        <header>
+          <span class="eyebrow" data-reveal>08 — FAQ</span>
+          <h2 class="section-title" data-split>Часті <em class="serif">запитання</em></h2>
+          <p class="section-lead" data-reveal>Не знайшли відповідь? Напишіть нам у Telegram або зателефонуйте.</p>
+          <a class="btn btn--dark" href="https://t.me/firstkyivcourses" target="_blank" rel="noopener" data-reveal>Написати в Telegram</a>
+          <div class="ask glass" data-reveal>
+            <div class="ask__faces">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca20b304743a000f6678f0_optimized_1669_c1574x2357-71x54.webp" alt="" loading="lazy">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca213704743a000f667a5c_optimized_1669_c1476x2210-96x118.webp" alt="" loading="lazy">
+              <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca21c69d2c1b000ea141b2_optimized_1669_c1636x2450-17x13.webp" alt="" loading="lazy">
+              <span class="ask__online" aria-hidden="true"></span>
+            </div>
+            <div class="ask__text">
+              <b>Підкажемо з вибором курсу</b>
+              <span>Пн–Пт 10:00–20:00 · Сб 10:00–14:00</span>
+            </div>
+            <div class="ask__links">
+              <a href="tel:+380673816438" aria-label="Зателефонувати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+              <a href="https://www.instagram.com/1kyivcourses" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            </div>
+          </div>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item" data-reveal>
+            <summary>Я не знаю свій рівень. Що робити?<i></i></summary>
+            <div class="faq__body"><p>Пройдіть тестування онлайн або запишіться на безкоштовну зустріч із методистом — офлайн-тест дає найточнішу оцінку. Далі підберемо групу за рівнем і віком та узгодимо час і місце занять.</p></div>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Я захворів або не в місті. Що робити?<i></i></summary>
+            <div class="faq__body"><p>Попередьте викладача й приєднуйтесь до своєї групи онлайн — ви отримаєте всі матеріали заняття. Якщо онлайн не вийде, заняття можна відпрацювати в суботу в одному з наших офісів.</p></div>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Як отримати доступ до особистого кабінету?<i></i></summary>
+            <div class="faq__body"><p>Кожен студент має кабінет із сумою до сплати, графіком відвідування та домашніми завданнями. Логін і пароль видає наш менеджер.</p></div>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Як оплатити навчання?<i></i></summary>
+            <div class="faq__body"><p>Сума за місяць залежить від кількості занять — 8 або 9. Оплата на розрахунковий рахунок до першого заняття місяця: Приват24, карткою Visa / Mastercard будь-якого банку, через термінал чи касу банку.</p></div>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>За якими підручниками ви працюєте?<i></i></summary>
+            <div class="faq__body"><p>Oxford, Cambridge, Express Publishing, Macmillan, Pearson Longman та інші. Плюс автентичні аудіо, відео й інтернет-ресурси з урахуванням ваших цілей та захоплень.</p></div>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary>Я викладач. Чи можна долучитися до команди?<i></i></summary>
+            <div class="faq__body"><p>Так! Ми завжди раді професійним і творчим викладачам. Зателефонуйте або надішліть резюме з фото на <a href="mailto:kursymov.kp@gmail.com">kursymov.kp@gmail.com</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КОНТАКТИ ============ -->
+    <section class="section contacts" id="contacts" data-meteors="12" data-spot>
+      <div class="container contacts__grid">
+        <div class="contacts__info">
+          <span class="eyebrow eyebrow--light" data-reveal>09 — Контакти</span>
+          <h2 class="section-title section-title--light" data-split>Приходьте <em class="serif">в гості</em></h2>
+
+          <div class="contacts__blocks">
+            <div class="cblock" data-reveal>
+              <span class="cblock__label">Телефони</span>
+              <a href="tel:+380673816438" class="cblock__big">(067) 38 164 38</a>
+              <a href="tel:+380688829988" class="cblock__big">(068) 88 299 88</a>
+            </div>
+            <div class="cblock" data-reveal>
+              <span class="cblock__label">Email</span>
+              <a href="mailto:kursymov.kp@gmail.com">kursymov.kp@gmail.com</a>
+            </div>
+            <div class="cblock" data-reveal>
+              <span class="cblock__label">Адреси · Кам'янець-Подільський</span>
+              <a href="https://maps.app.goo.gl/UQ68QSyd8jJ5AJp77" target="_blank" rel="noopener">вул. Симона Петлюри, 16 <small>головний офіс ↗</small></a>
+              <span>вул. Героїв Маріуполя, 4-м</span>
+              <span>вул. Данила Галицького, 3-А</span>
+            </div>
+            <div class="cblock" data-reveal>
+              <span class="cblock__label">Графік роботи</span>
+              <ul class="hours" data-hours>
+                <li data-day="1"><span>Пн–Пт</span><span>10:00 – 20:00</span></li>
+                <li data-day="6"><span>Субота</span><span>10:00 – 14:00</span></li>
+                <li data-day="0"><span>Неділя</span><span>Зачинено</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="socials" data-reveal>
+            <a href="https://www.instagram.com/1kyivcourses" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+            <a href="https://www.facebook.com/1kyivcourses" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+            <a href="https://t.me/firstkyivcourses" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>
+            <a href="https://www.tiktok.com/@1kyivcourses" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>
+            <a href="https://www.youtube.com/channel/UCN10CmwrGdQaoWlQeruTt5w" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+          </div>
+        </div>
+
+        <div class="contacts__side">
+          <form class="lead-card" data-beam="#7cc0ff,#ffffff" data-lead-form data-reveal novalidate>
+            <h3>Залиште заявку</h3>
+            <p>Передзвонимо протягом 15 хвилин у робочий час.</p>
+            <div class="field"><input type="text" name="name" id="c-name" placeholder=" " required autocomplete="name"><label for="c-name">Ваше ім'я</label></div>
+            <div class="field"><input type="tel" name="phone" id="c-phone" placeholder=" " required autocomplete="tel"><label for="c-phone">Телефон</label></div>
+            <div class="field">
+              <select name="interest" id="c-interest">
+                <option>Тестування</option><option>Дошкільнята</option><option>Школярі</option><option>Дорослі</option><option>НМТ</option><option>Іспити</option><option>Індивідуально</option><option>Садочок Paddington</option>
+              </select>
+              <label for="c-interest">Що вас цікавить</label>
+              <svg class="field__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <label class="consent"><input type="checkbox" required checked> Я даю згоду на обробку персональних даних</label>
+            <button class="btn btn--accent btn--block" type="submit">Надіслати заявку</button>
+            <p class="lead-card__ok" data-form-ok hidden>✓ Дякуємо! Ми зателефонуємо найближчим часом.</p>
           </form>
 
-          <!-- Соціальні мережі -->
-          <div class="social-links-bar">
-            <span style="font-size: 13.5px; font-weight: 600; color: var(--text-muted);">Ми в соцмережах:</span>
-            
-            <a href="https://www.facebook.com/1kyivcourses" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Facebook">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-
-            <a href="https://www.instagram.com/1kyivcourses" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Instagram">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-
-            <a href="https://t.me/firstkyivcourses" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Telegram">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.022c.242-.213-.054-.333-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.128.832.941z"/></svg>
-            </a>
-
-            <a href="https://www.tiktok.com/@1kyivcourses" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="TikTok">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.56-1.31 1.56-1.25 2.56.04 1.01.62 1.94 1.52 2.37.89.44 1.97.38 2.82-.13.88-.52 1.41-1.52 1.42-2.54.02-4.32.01-8.64.01-12.96z"/></svg>
-            </a>
-
-            <a href="https://www.youtube.com/channel/UCN10CmwrGdQaoWlQeruTt5w" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="YouTube">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-
+          <div class="map" data-reveal>
+            <iframe title="Карта: вул. Симона Петлюри, 16, Кам'янець-Подільський" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=48.6760332,26.586097&z=17&output=embed"></iframe>
           </div>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ================= ФУТЕР САЙТУ ================= -->
-  <footer class="main-footer">
-    <div class="container">
-      <div class="footer-top-grid">
-        
-        <div class="footer-brand">
-          <div class="logo-texts">
-            <span class="logo-title">Перші Київські Курси</span>
-            <span style="font-size: 13px; color: var(--pkk-gold-brand);">Кам'янець-Подільський</span>
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="ftr" data-footer>
+    <div class="ftr__inner">
+      <div class="ftr__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ftr__meteors" data-meteors="14" aria-hidden="true"></div>
+      <div class="container ftr__content">
+        <div class="ftr__cta">
+          <p class="ftr__kicker"><span class="ftr__live"></span> Готові заговорити?</p>
+          <a href="#" class="ftr__big" data-open-modal="Запис на безкоштовне тестування" data-interest="Тестування" data-cursor="Так!">
+            Почнімо <em>сьогодні</em>
+            <span class="ftr__arrow" data-magnetic><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a>
+        </div>
+        <div class="ftr__grid">
+          <div class="ftr__col">
+            <h4>Навігація</h4>
+            <a href="#programs">Програми</a><a href="#languages">Мови</a><a href="#team">Команда</a><a href="#pricing">Ціни</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
           </div>
-          <p>
-            Понад 27 років успішного викладання іноземних мов для дітей, підлітків та дорослих. Академічні стандарти, автентичні підручники Oxford & Cambridge та міжнародні сертифікати CEFR.
-          </p>
-          <div style="font-size: 14px; color: #94a3b8;">
-            Email: <a href="mailto:kursymov.kp@gmail.com" style="color: #ffffff; text-decoration: underline;">kursymov.kp@gmail.com</a>
+          <div class="ftr__col">
+            <h4>Контакти</h4>
+            <a href="tel:+380673816438" class="ftr__strong">(067) 38 164 38</a>
+            <a href="tel:+380688829988" class="ftr__strong">(068) 88 299 88</a>
+            <a href="mailto:kursymov.kp@gmail.com">kursymov.kp@gmail.com</a>
+            <span>вул. Симона Петлюри, 16</span>
+          </div>
+          <div class="ftr__col">
+            <h4>Графік</h4>
+            <span>Пн–Пт · 10:00–20:00</span>
+            <span>Сб · 10:00–14:00</span>
+            <span class="ftr__clock">Київ · <b data-kyiv-clock>--:--</b></span>
+          </div>
+          <div class="ftr__col">
+            <h4>Ми в мережі</h4>
+            <div class="dock" data-dock><a href="https://www.instagram.com/1kyivcourses" target="_blank" rel="noopener" aria-label="Instagram" data-cursor="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/1kyivcourses" target="_blank" rel="noopener" aria-label="Facebook" data-cursor="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21z"/></svg></a><a href="https://t.me/firstkyivcourses" target="_blank" rel="noopener" aria-label="Telegram" data-cursor="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.3-.5-1.8-1.6-1.4zM8.7 13.7l9-5.7c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg></a><a href="https://www.tiktok.com/@1kyivcourses" target="_blank" rel="noopener" aria-label="TikTok" data-cursor="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1a7.4 7.4 0 0 1-4-1.2v6.2a5.9 5.9 0 1 1-5.9-5.9h.6v3.2a2.8 2.8 0 1 0 2.2 2.7V3z"/></svg></a><a href="https://www.youtube.com/channel/UCN10CmwrGdQaoWlQeruTt5w" target="_blank" rel="noopener" aria-label="YouTube" data-cursor="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></div>
+            <a href="./paddington.html" class="ftr__kids">Садочок Paddington ↗</a>
           </div>
         </div>
-
-        <div>
-          <h4 class="footer-heading">Навчання</h4>
-          <ul class="footer-links-list">
-            <li><a href="paddington.html">Садочок «Падінгтон» (2–6 р.)</a></li>
-            <li><a href="#courses">Школярі (1–11 класи)</a></li>
-            <li><a href="#courses">Підготовка до НМТ / ЗНО</a></li>
-            <li><a href="#courses">IELTS & TOEFL</a></li>
-            <li><a href="#courses">Курси для дорослих</a></li>
-            <li><a href="#special">English Summer Camp</a></li>
-          </ul>
+        <div class="ftr__word" data-letters aria-hidden="true">Перші Київські</div>
+        <div class="ftr__bottom">
+          <span>© <span data-year>2026</span> Перші Київські Курси іноземних мов</span>
+          <span>Кам'янець-Подільський · з 1999 року</span>
+          <button class="ftr__top" data-to-top aria-label="Нагору" data-magnetic><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
-
-        <div>
-          <h4 class="footer-heading">Інформація</h4>
-          <ul class="footer-links-list">
-            <li><a href="#quiz">Експрес-тест онлайн</a></li>
-            <li><a href="#team">Викладацький склад</a></li>
-            <li><a href="#calculator">Калькулятор цін</a></li>
-            <li><a href="#reviews">Відгуки студентів</a></li>
-            <li><a href="#faq">Часті запитання</a></li>
-            <li><a href="#contacts">Адреси філій</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Контакти у місті</h4>
-          <ul class="footer-links-list" style="color: #94a3b8; font-size: 14px; line-height: 1.7;">
-            <li>📍 вул. Симона Петлюри, 16</li>
-            <li>📍 вул. Героїв Маріуполя, 4-м</li>
-            <li>📍 вул. Данила Галицького, 3-А</li>
-            <li style="margin-top: 10px;">📞 <a href="tel:+380673816438" style="color: #ffffff;">(067) 38 164 38</a></li>
-            <li>📞 <a href="tel:+380688829988" style="color: #ffffff;">(068) 88 299 88</a></li>
-            <li style="margin-top: 8px;">🕒 Пн–Пт: 10:00 – 19:00, Сб: відпрацювання</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 Перші Київські Курси. Всі права захищено.</p>
-        <p>Мережа освітніх закладів з вивчення іноземних мов та підготовки до іспитів</p>
       </div>
     </div>
   </footer>
 
-  <!-- ================= МОДАЛЬНЕ ВІКНО ================= -->
-  <div id="callbackModal" class="modal" aria-hidden="true" role="dialog">
-    <div class="modal-overlay" onclick="closeModal()"></div>
-    <div class="modal-container">
-      <button class="modal-close" onclick="closeModal()" aria-label="Закрити модальне вікно">&times;</button>
-      
-      <h3 id="modalTitle" style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">
-        Записатися на безкоштовне тестування
-      </h3>
-      <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 14.5px;">
-        Залиште ваші дані, і наш методист зателефонує вам протягом 15 хвилин для узгодження зручного часу.
-      </p>
-
-      <form onsubmit="handleFormSubmit(event)">
-        <input type="hidden" id="modalSelectedCourse" value="Загальна консультація">
-
-        <div class="form-group">
-          <label for="modalClientName">Ваше ім'я:</label>
-          <input type="text" id="modalClientName" class="form-control" placeholder="Олександр або Анна" required>
-        </div>
-
-        <div class="form-group">
-          <label for="modalClientPhone">Номер телефону:</label>
-          <input type="tel" id="modalClientPhone" class="form-control" placeholder="+38 (0XX) XXX-XX-XX" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 10px;">
-          Надіслати заявку 🚀
-        </button>
+  <!-- ============ МОДАЛКА ============ -->
+  <div class="modal" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__box">
+      <button class="modal__close" data-close-modal aria-label="Закрити">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="modal__eyebrow">Безкоштовно · 15 хвилин</p>
+      <h2 class="modal__title" id="modal-title" data-modal-title>Записатися на консультацію</h2>
+      <p class="modal__text">Залиште контакти — менеджер зателефонує, відповість на питання та підбере зручний час.</p>
+      <form data-lead-form novalidate>
+        <input type="hidden" name="interest" value="Консультація">
+        <div class="field"><input type="text" name="name" id="m-name" placeholder=" " required autocomplete="name"><label for="m-name">Ваше ім'я</label></div>
+        <div class="field"><input type="tel" name="phone" id="m-phone" placeholder=" " required autocomplete="tel"><label for="m-phone">Телефон</label></div>
+        <label class="consent"><input type="checkbox" required checked> Я даю згоду на обробку персональних даних</label>
+        <button class="btn btn--accent btn--block" type="submit">Надіслати заявку</button>
       </form>
-
-      <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: center; font-size: 13.5px; color: var(--text-muted);">
-        Або зателефонуйте нам напряму: <br>
-        <a href="tel:+380673816438" style="font-weight: 700; color: var(--pkk-blue);">📱 (067) 38 164 38</a> | 
-        <a href="tel:+380688829988" style="font-weight: 700; color: var(--pkk-blue);">📱 (068) 88 299 88</a>
+      <div class="modal__success">
+        <div class="modal__success-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3 class="modal__done-title">Дякуємо!</h3>
+        <p class="modal__text" style="display:block">Заявку прийнято. Ми зателефонуємо найближчим часом, а поки — загляньте в наш <a href="https://www.instagram.com/1kyivcourses" target="_blank" rel="noopener"><u>Instagram</u></a>.</p>
+        <button class="btn btn--dark" data-close-modal>Чудово</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= ПЛАВАЮЧА КНОПКА ДЗВІНКА ================= -->
-  
-
-  <!-- ================= КНОПКА «ВГОРУ» ================= -->
-  <button class="back-to-top" id="backToTopBtn" aria-label="Прокрутити вгору" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    ↑
-  </button>
-
-  <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.min.js"></script>
-  <script src="./src/js/main.js"></script>
+  <script type="module" src="./src/js/home.js"></script>
 </body>
 </html>

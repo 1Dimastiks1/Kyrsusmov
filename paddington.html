@@ -3,920 +3,736 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Падінгтон | Англомовний простір для малечі 2–6 років | Кам'янець-Подільський</title>
-  <meta name="description" content="Англомовний дитячий простір «Падінгтон» у Кам'янці-Подільському від «Перших Київських Курсів». Група неповного дня 2-6 років, повне занурення в англійську, дитячий фітнес, підготовка до школи, артстудії та безпечне укриття.">
-  <link rel="shortcut icon" href="https://res2.weblium.site/res/65784c26a16541000fbe2749/657f6a28286f8a000e39b70d_optimized" type="image/png">
+  <title>Paddington — англомовний садочок 2–6 років | Кам'янець-Подільський</title>
+  <meta name="description" content="Paddington by Перші Київські Курси — перший англомовний простір для малечі 2–6 років у Кам'янці-Подільському. Англійська зануренням, арт-студії, фітнес, логоритміка, підготовка до школи. 680 грн/день.">
+  <meta name="theme-color" content="#f6ecdb">
+  <meta property="og:title" content="Paddington — тут малюки думають англійською">
+  <meta property="og:description" content="Група неповного дня для дітей 2–6 років. Дві зміни: 9:00–13:00 та 14:00–18:00.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d7263d'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-style='italic' font-size='32' text-anchor='middle' fill='%23fdf6e9'%3EP%3C/text%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Nunito (Friendly Rounded for Kids) + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="./src/css/reset.css">
-  <link rel="stylesheet" href="./src/css/paddington.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/css/base.css">
+  <link rel="stylesheet" href="./src/css/kids.css">
+  <!-- Дозволяє відкривати сайт і без збірки (напр. GitHub Pages з кореня репозиторію) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "gsap/MotionPathPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/MotionPathPlugin.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+    }
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ================= ТОП БАР ================= -->
-  <div class="pad-top-bar">
-    <div class="pad-container pad-top-inner">
-      <div>
-        <a href="index.html" class="pad-back-link">
-          ← На головний сайт «Перші Київські Курси»
+  <canvas class="fx-layer" data-fx aria-hidden="true"></canvas>
+
+  <!-- ============ ХЕДЕР ============ -->
+  <header class="hdr hdr--kids" data-header>
+    <div class="hdr__island">
+      <div class="hdr__bar">
+        <a href="./index.html" class="hdr__back" aria-label="Перші Київські Курси" data-cursor="Курси"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+        <a href="#top" class="hdr__brand" aria-label="Paddington — на початок">
+          <span class="hdr__mark hdr__mark--p"><b>P</b><svg class="hdr__ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="hdr__ring-bg" cx="24" cy="24" r="22.5"/><circle class="hdr__ring-fg" cx="24" cy="24" r="22.5" pathLength="1" data-progress-ring/></svg></span>
+          <span class="hdr__name hdr__name--serif">Paddington</span>
         </a>
-      </div>
-      <div class="pad-top-info">
-        <span>📍 Кам'янець-Подільський | вул. Героїв Маріуполя, 4-М | вул. Симона Петлюри, 16</span>
-        <span style="opacity: 0.4;">•</span>
-        <a href="tel:+380688829988" class="pad-top-phone">📞 (068) 88 299 88</a>
-        <span style="opacity: 0.4;">•</span>
-        <span>Пн–Пт: 09:00–13:00 (ранкова зміна)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= ХЕДЕР PADDINGTON ================= -->
-  <header class="pad-header">
-    <div class="pad-container pad-header-inner">
-      <a href="#hero" class="pad-logo">
-        <img src="https://instagram.frwn2-1.fna.fbcdn.net/v/t51.2885-19/412157780_1484859109081402_3045774815001246668_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=f7ccc5&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=TY4Hj8Soh5UQ7kNvwFpwL9M&_nc_oc=AdpbnGTTdFVFlYDXgK7JkJWPG1e1ieIHBNr7WIucvpp5ivYEG7l-WnFmXbw4WdVMxxw&_nc_zt=24&_nc_ht=instagram.frwn2-1.fna&_nc_ss=7b6a8&oh=00_AQPeeHMLNjBTGhqTnfpC1ogaUDUvfIJy_95uJwtDp1k7bQ&oe=6AC84A44" alt="Падінгтон" class="pad-logo-img">
-        <div>
-          <div class="pad-logo-text-title">Paddington</div>
-
+        <nav class="hdr__nav" aria-label="Навігація садочка" data-nav>
+          <span class="hdr__pill" data-nav-pill aria-hidden="true"></span>
+          <a href="#directions" data-scramble>Заняття</a><a href="#ages" data-scramble>Групи</a><a href="#day" data-scramble>Наш день</a><a href="#price" data-scramble>Вартість</a><a href="#contact" data-scramble>Контакти</a>
+        </nav>
+        <div class="hdr__actions">
+          <button class="pill-btn pill-btn--red pill-btn--sm" data-open-modal="Записатися на екскурсію" data-interest="Екскурсія" data-magnetic>Екскурсія</button>
+          <button class="hdr__menu" data-burger aria-label="Меню" aria-expanded="false"><span class="hdr__menu-txt">Меню</span><i><span></span><span></span></i></button>
         </div>
-      </a>
-
-      <nav aria-label="Навігація Падінгтон">
-        <ul class="pad-nav-list">
-          <li><a href="#hero" class="pad-nav-link">Головна</a></li>
-          <li><a href="#programs" class="pad-nav-link">Напрямки</a></li>
-          <li><a href="#quiz" class="pad-nav-link">Тест батькам 🧸</a></li>
-          <li><a href="#ages" class="pad-nav-link">Вікові групи</a></li>
-          <li><a href="#routine" class="pad-nav-link">Розклад дня</a></li>
-          <li><a href="#safety" class="pad-nav-link">Безпека</a></li>
-          <li><a href="#pricing" class="pad-nav-link">Тарифи</a></li>
-          <li><a href="#gallery" class="pad-nav-link">Галерея</a></li>
-          <li><a href="#contacts" class="pad-nav-link">Контакти</a></li>
-          <li><a href="./index.html" class="pad-nav-link" style="color: rgb(247, 208, 119); background: rgba(255, 255, 255, 0.15);">На Перші Київські Курси</a></li>
-        </ul>
-      </nav>
-
-      <div class="pad-header-actions">
-        <a href="https://www.instagram.com/padington_by_1kyivcourses/" target="_blank" rel="noopener noreferrer" class="pad-btn pad-btn-insta" style="padding: 9px 16px; font-size: 13.5px;" title="Наш Instagram">
-          📸 Instagram
-        </a>
-        <button class="pad-btn pad-btn-gold" style="padding: 9px 18px; font-size: 13.5px;" onclick="openPadModal('Запис на безкоштовне знайомство')">
-          🧸 Пробний день
-        </button>
-        <button class="pad-burger-btn" aria-label="Відкрити меню">☰</button>
+      </div>
+      <div class="hdr__panel" data-panel>
+        <div class="hdr__panel-in">
+          <nav class="hdr__panel-nav" aria-label="Мобільна навігація">
+            <a href="#directions"><small>Platform 1</small>Заняття</a><a href="#ages"><small>Platform 2</small>Групи</a><a href="#day"><small>Platform 3</small>Наш день</a><a href="#price"><small>Platform 4</small>Вартість</a><a href="#contact"><small>Platform 5</small>Контакти</a>
+            <a href="./index.html" class="is-accent"><small>←</small>Перші Київські Курси</a>
+          </nav>
+          <div class="hdr__panel-foot">
+            <a href="tel:+380688829988">(068) 88 299 88</a>
+            <a href="https://www.instagram.com/padington_by_1kyivcourses" target="_blank" rel="noopener">@padington_by_1kyivcourses</a>
+            <button class="pill-btn pill-btn--red" data-open-modal="Записатися на екскурсію" data-interest="Екскурсія">Записатися на екскурсію</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- ================= HERO СЕКЦІЯ ================= -->
-  <section id="hero" class="pad-hero-section">
-    <div class="pad-container">
-      <div class="pad-hero-grid">
-        <div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-            <span class="pad-badge-chip badge-gold">🧸 Простір щасливого дитинства</span>
-            <span class="pad-badge-chip badge-red">🇬🇧 Англомовне занурення</span>
-            <span class="pad-badge-chip badge-mint">🛡️ Власне укриття</span>
+  <main id="top">
+
+    <!-- ============ HERO: маленький шматочок Лондона ============ -->
+    <section class="hero" data-hero>
+      <div class="hero__frame">
+        <div class="london" aria-hidden="true">
+          <div class="london__sun" data-depth="0.04"></div>
+          <svg class="london__skyline" data-depth="0.08" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9784a"/><stop offset=".45" stop-color="#e2b47c"/><stop offset="1" stop-color="#9a6a3e"/></linearGradient>
+              <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a6c" stop-opacity=".55"/><stop offset="1" stop-color="#b98c64" stop-opacity=".8"/></linearGradient>
+              <pattern id="pinnacles" width="28" height="60" patternUnits="userSpaceOnUse"><path d="M0 60V22h4l3-14 3 14h4v8h6V18l4-18 4 18v42z" fill="url(#haze)"/></pattern>
+              <pattern id="wins" width="14" height="26" patternUnits="userSpaceOnUse"><rect width="14" height="26" fill="none"/><rect x="5" y="6" width="4" height="12" rx="2" fill="#7a5233" opacity=".45"/></pattern>
+            </defs>
+            <!-- оглядове колесо вдалині -->
+            <g class="eye" opacity=".35" stroke="#b58a63" fill="none" stroke-width="2">
+              <circle cx="250" cy="250" r="170"/><circle cx="250" cy="250" r="160" stroke-width="1"/>
+              <g class="eye__spokes"><path d="M250 80v340M80 250h340M130 130l240 240M370 130L130 370M185 93l130 314M315 93L185 407M93 185l314 130M93 315l314-130"/></g>
+              <path d="M220 420l30-170 30 170" stroke-width="4"/>
+            </g>
+            <!-- далекі будинки -->
+            <path d="M0 520V380h60v-30h50v50h70v-70h40v60h90v-40h60v60h80v-20h70v210z" fill="#c7a080" opacity=".5"/>
+            <!-- Парламент -->
+            <rect x="640" y="372" width="800" height="148" fill="url(#haze)"/>
+            <rect x="640" y="372" width="800" height="148" fill="url(#wins)"/>
+            <rect x="640" y="312" width="800" height="60" fill="url(#pinnacles)"/>
+            <path d="M760 520V250l14-30 14 30v270zM900 520V290l10-24 10 24v230z" fill="url(#haze)"/>
+            <!-- Біг-Бен -->
+            <g transform="translate(1130 0) scale(.62 .58)">
+              <path d="M100 0l-12 120h24z" fill="#8a5c34"/>
+              <path d="M62 120h76l8 120H54z" fill="#7d5130"/>
+              <path d="M54 120l4-18 4 18zm84 0l4-18 4 18z" fill="#7d5130"/>
+              <rect x="58" y="240" width="84" height="84" fill="url(#stone)"/>
+              <path d="M72 252h12v52H72zm22 0h12v52H94zm22 0h12v52h-12z" fill="#6b4425" opacity=".75"/>
+              <rect x="48" y="324" width="104" height="128" fill="url(#stone)"/>
+              <rect x="44" y="318" width="112" height="10" fill="#8a5c34"/>
+              <circle cx="100" cy="388" r="44" fill="#6b4425"/>
+              <circle class="bb__face" cx="100" cy="388" r="38" fill="#fff4dc"/>
+              <g stroke="#3b2614" stroke-width="2.5" stroke-linecap="round">
+                <path d="M100 354v6M100 416v6M66 388h6M128 388h6"/>
+              </g>
+              <g class="bb__hand bb__hand--h" data-bb-h style="transform-origin:100px 388px"><path d="M100 388v-22" stroke="#22160b" stroke-width="5" stroke-linecap="round"/></g>
+              <g class="bb__hand bb__hand--m" data-bb-m style="transform-origin:100px 388px"><path d="M100 388v-32" stroke="#22160b" stroke-width="3" stroke-linecap="round"/></g>
+              <circle cx="100" cy="388" r="3.5" fill="#22160b"/>
+              <rect x="56" y="452" width="88" height="460" fill="url(#stone)"/>
+              <rect x="56" y="452" width="88" height="460" fill="url(#wins)"/>
+            </g>
+          </svg>
+
+          <!-- двоповерховий автобус до Paddington -->
+          <div class="bus" data-bus>
+            <svg viewBox="0 0 320 180">
+              <rect x="6" y="8" width="306" height="146" rx="16" fill="#c8102e"/>
+              <rect x="6" y="80" width="306" height="8" fill="#a50d26"/>
+              <rect x="6" y="138" width="306" height="16" rx="6" fill="#8e0b20"/>
+              <rect x="10" y="14" width="74" height="18" rx="3" fill="#1a1a1a"/>
+              <text x="47" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#ffcf3f">PADDINGTON</text>
+              <g fill="#ffe6b3" opacity=".9"><rect x="92" y="18" width="46" height="46" rx="5"/><rect x="146" y="18" width="46" height="46" rx="5"/><rect x="200" y="18" width="46" height="46" rx="5"/><rect x="254" y="18" width="50" height="46" rx="5"/>
+              <rect x="12" y="38" width="72" height="26" rx="5"/><rect x="40" y="94" width="50" height="38" rx="5"/><rect x="98" y="94" width="50" height="38" rx="5"/><rect x="156" y="94" width="50" height="38" rx="5"/><rect x="214" y="94" width="50" height="38" rx="5"/></g>
+              <rect x="12" y="94" width="22" height="58" rx="3" fill="#2b2b2b"/>
+              <rect x="272" y="94" width="34" height="44" rx="4" fill="#ffe6b3" opacity=".7"/>
+              <circle cx="14" cy="140" r="5" fill="#fff2b0"/>
+              <circle cx="72" cy="158" r="20" fill="#1e1e1e"/><circle cx="72" cy="158" r="8" fill="#888"/>
+              <circle cx="250" cy="158" r="20" fill="#1e1e1e"/><circle cx="250" cy="158" r="8" fill="#888"/>
+            </svg>
           </div>
 
-          <h1 class="pad-hero-title">
-            Тут малюки ростуть <span class="pad-highlight">двомовними</span>, допитливими та щасливими!
+          <!-- ліхтарі -->
+          <div class="lamp lamp--1" data-depth="0.25"><svg viewBox="0 0 40 320"><path d="M18 60h4v250h-4z" fill="#1d1d22"/><path d="M12 300h16l4 20H8z" fill="#1d1d22"/><path d="M10 26h20l-3 34H13z" fill="#ffd98a"/><path d="M8 22h24l-12-14z" fill="#1d1d22"/><path d="M12 60h16v4H12z" fill="#1d1d22"/></svg><i></i></div>
+          <div class="lamp lamp--2" data-depth="0.15"><svg viewBox="0 0 40 320"><path d="M18 60h4v250h-4z" fill="#1d1d22"/><path d="M12 300h16l4 20H8z" fill="#1d1d22"/><path d="M10 26h20l-3 34H13z" fill="#ffd98a"/><path d="M8 22h24l-12-14z" fill="#1d1d22"/><path d="M12 60h16v4H12z" fill="#1d1d22"/></svg><i></i></div>
+
+          <!-- червона телефонна будка -->
+          <div class="phonebox" data-depth="0.3">
+            <svg viewBox="0 0 140 340">
+              <path d="M10 40Q70 -8 130 40v8H10z" fill="#c8102e"/>
+              <rect x="10" y="48" width="120" height="292" fill="#c8102e"/>
+              <rect x="20" y="56" width="100" height="20" fill="#fff6e4"/>
+              <text x="70" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="1" fill="#222">TELEPHONE</text>
+              <rect x="22" y="86" width="96" height="226" rx="2" fill="#a50d26"/>
+              <g fill="#ffe2a6" opacity=".85">
+                <rect x="30" y="94" width="24" height="24"/><rect x="58" y="94" width="24" height="24"/><rect x="86" y="94" width="24" height="24"/>
+                <rect x="30" y="122" width="24" height="24"/><rect x="58" y="122" width="24" height="24"/><rect x="86" y="122" width="24" height="24"/>
+                <rect x="30" y="150" width="24" height="24"/><rect x="58" y="150" width="24" height="24"/><rect x="86" y="150" width="24" height="24"/>
+                <rect x="30" y="178" width="24" height="24"/><rect x="58" y="178" width="24" height="24"/><rect x="86" y="178" width="24" height="24"/>
+                <rect x="30" y="206" width="24" height="24"/><rect x="58" y="206" width="24" height="24"/><rect x="86" y="206" width="24" height="24"/>
+                <rect x="30" y="234" width="24" height="24"/><rect x="58" y="234" width="24" height="24"/><rect x="86" y="234" width="24" height="24"/>
+              </g>
+              <rect x="102" y="256" width="6" height="18" rx="3" fill="#d9a441"/>
+              <rect x="4" y="326" width="132" height="14" fill="#9c0c24"/>
+            </svg>
+          </div>
+
+          <div class="london__street"><i class="refl refl--1"></i><i class="refl refl--2"></i><i class="refl refl--3"></i><i class="refl refl--4"></i></div>
+          <canvas class="rain" data-rain></canvas>
+        </div>
+
+        <div class="hero__banner" aria-hidden="true">
+          <span class="hero__rule"></span><span class="hero__banner-text">A little piece of London</span><span class="hero__rule"></span>
+        </div>
+
+        <figure class="bear" data-depth="0.12">
+          <img src="./src/img/paddington-bear.png" alt="Ведмедик Paddington — талісман садочка" width="665" height="559">
+          <div class="suitcase" aria-hidden="true">
+            <svg viewBox="0 0 160 120"><rect x="56" y="4" width="48" height="22" rx="8" fill="none" stroke="#5a3415" stroke-width="7"/><rect x="4" y="22" width="152" height="96" rx="10" fill="#8b4f22"/><rect x="4" y="22" width="152" height="96" rx="10" fill="none" stroke="#5a3415" stroke-width="3"/><path d="M4 50h152" stroke="#6d3d18" stroke-width="3"/><g fill="#d6a95a"><rect x="10" y="26" width="12" height="12" rx="2"/><rect x="138" y="26" width="12" height="12" rx="2"/><rect x="10" y="102" width="12" height="12" rx="2"/><rect x="138" y="102" width="12" height="12" rx="2"/><rect x="34" y="44" width="14" height="14" rx="2"/><rect x="112" y="44" width="14" height="14" rx="2"/></g></svg>
+            <span class="suitcase__tag"><b>Please look after this bear.</b> Thank you.</span>
+          </div>
+        </figure>
+
+        <canvas class="bubbles" data-bubbles aria-hidden="true"></canvas>
+
+        <div class="hero__copy">
+          <p class="hero__kicker" data-hero-in><span class="dot"></span> Англомовний садочок · Кам'янець-Подільський</p>
+          <h1 class="hero__title" data-wavy>
+            <span class="hero__l1">Тут малюки</span>
+            <span class="hero__l2">думають <span class="hl" data-sparkles="6">англійською</span></span>
           </h1>
-
-          <p class="pad-hero-desc">
-            «Падінгтон» — це перший англомовний розвиваючий простір у Кам'янці-Подільському для дітей від 2 до 6 років від Перших Київських Курсів. М'яка адаптація, авторська програма <em>Paddington's Adventure</em>, повне занурення в мову через гру, творчість, дитячий фітнес та підготовка до школи.
-          </p>
-
-          <div class="pad-hero-actions">
-            <button class="pad-btn pad-btn-gold pad-btn-lg" onclick="openPadModal('Запис на пробний адаптаційний день')">
-              Записатися на пробний день 🧸
-            </button>
-            <a href="#routine" class="pad-btn pad-btn-outline pad-btn-lg">
-              Розклад дня ↓
-            </a>
+          <p class="hero__lead" data-hero-in>Маленький шматочок Лондона для дітей <b>2–6 років</b>: англійська звучить увесь день — у грі, пісні, творчості та на прогулянці.</p>
+          <div class="hero__cta" data-hero-in>
+            <button class="pill-btn pill-btn--red" data-open-modal="Записатися на безкоштовну екскурсію" data-interest="Екскурсія" data-magnetic data-cursor="Yay!"><span>Записатися на екскурсію</span><i class="pill-btn__arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+            <a href="#directions" class="pill-btn pill-btn--cream">Як проходить день</a>
           </div>
+        </div>
+      </div>
 
-          <div class="pad-hero-pills-row">
-            <div class="pad-pill-card">
-              <span class="pad-pill-icon">👥</span>
-              <span>До 10 діток у групі</span>
+      <div class="container hero__cards">
+        <div class="gcard" data-hero-card data-glare>
+          <span class="gcard__big">2–6</span>
+          <small>років — три вікові групи: Early Birds, Smart, Preschool</small>
+        </div>
+        <button class="gcard gcard--white" data-hero-card data-glare data-open-modal="Записатися на безкоштовну екскурсію" data-interest="Екскурсія">
+          <span class="gcard__go">↗</span>
+          <span class="jar jar--mini" aria-hidden="true"><i></i></span>
+          <b>Безкоштовна екскурсія</b>
+          <small>Приходьте на чай — познайомимося з малюком</small>
+        </button>
+        <div class="gcard" data-hero-card data-glare>
+          <span class="gcard__big">10</span>
+          <small>діток максимум у групі · 2 педагоги поруч</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <section class="ticker" aria-label="Англійські слова">
+      <div class="ticker__track">
+        <div class="ticker__group"><span style="--c:var(--coral)">Hello</span><i>✦</i><span style="--c:var(--berry)">Please</span><i>✦</i><span style="--c:var(--sun-d)">Thank you</span><i>✦</i><span style="--c:var(--sun-d)">Marmalade</span><i>✦</i><span style="--c:var(--grass)">Tea time</span><i>✦</i><span style="--c:var(--coral)">Lovely</span><i>✦</i><span style="--c:var(--berry)">Brilliant</span><i>✦</i><span style="--c:var(--grass)">Cheerio</span><i>✦</i></div>
+        <div class="ticker__group" aria-hidden="true"><span style="--c:var(--coral)">Hello</span><i>✦</i><span style="--c:var(--berry)">Please</span><i>✦</i><span style="--c:var(--sun-d)">Thank you</span><i>✦</i><span style="--c:var(--sun-d)">Marmalade</span><i>✦</i><span style="--c:var(--grass)">Tea time</span><i>✦</i><span style="--c:var(--coral)">Lovely</span><i>✦</i><span style="--c:var(--berry)">Brilliant</span><i>✦</i><span style="--c:var(--grass)">Cheerio</span><i>✦</i></div>
+      </div>
+    </section>
+
+    <!-- ============ ПЕРШІ СЛОВА (flip-картки) ============ -->
+    <section class="section words" id="words">
+      <i class="doodle doodle--umbrella" aria-hidden="true"></i><i class="doodle doodle--crown" aria-hidden="true"></i>
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Paddington's first words</span>
+          <h2 class="title" data-split>Перші слова, які <span class="hl hl--sun">скаже малюк</span></h2>
+          <p class="lead" data-reveal>Натисніть на картку — переверніть і послухайте, як звучить слово.</p>
+        </header>
+        <div class="words__grid">
+          <button class="word" style="--i:0" data-reveal aria-label="Bear — Ведмедик">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">🐻</span><b>Bear</b><small>/beə/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Ведмедик</b><i>“Paddington is a bear.”</i><span class="word__say" data-say="Bear">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:1" data-reveal aria-label="Umbrella — Парасолька">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">☂️</span><b>Umbrella</b><small>/ʌmˈbrelə/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Парасолька</b><i>“It's raining — take an umbrella!”</i><span class="word__say" data-say="Umbrella">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:2" data-reveal aria-label="Bus — Автобус">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">🚌</span><b>Bus</b><small>/bʌs/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Автобус</b><i>“The red bus goes to Paddington.”</i><span class="word__say" data-say="Bus">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:3" data-reveal aria-label="Tea — Чай">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">☕</span><b>Tea</b><small>/tiː/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Чай</b><i>“Tea time! Milk, please.”</i><span class="word__say" data-say="Tea">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:4" data-reveal aria-label="Hat — Капелюх">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">🎩</span><b>Hat</b><small>/hæt/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Капелюх</b><i>“Where is my red hat?”</i><span class="word__say" data-say="Hat">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:5" data-reveal aria-label="Orange — Апельсин">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">🍊</span><b>Orange</b><small>/ˈɒrɪndʒ/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Апельсин</b><i>“Marmalade is made of oranges.”</i><span class="word__say" data-say="Orange">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:6" data-reveal aria-label="Rain — Дощ">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">🌧️</span><b>Rain</b><small>/reɪn/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Дощ</b><i>“Rain, rain, go away!”</i><span class="word__say" data-say="Rain">▶ Послухати</span></span>
+            </span>
+          </button>
+          <button class="word" style="--i:7" data-reveal aria-label="Friend — Друг">
+            <span class="word__in">
+              <span class="word__face word__face--front"><span class="word__emoji" aria-hidden="true">🤝</span><b>Friend</b><small>/frend/</small><span class="word__flip" aria-hidden="true">↻</span></span>
+              <span class="word__face word__face--back"><b>Друг</b><i>“You are my friend!”</i><span class="word__say" data-say="Friend">▶ Послухати</span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ НАПРЯМИ (sticky stack) ============ -->
+    <section class="section directions" id="directions">
+      <div class="container">
+        <header class="head" >
+          <span class="chip" data-reveal>Що ми робимо</span>
+          <h2 class="title" data-split>Шість світів <span class="hl hl--sun">в одному дні</span></h2>
+          <p class="lead" data-reveal>Сучасний розвивальний простір, де діти граються, досліджують, вигадують і пізнають нове — англійською.</p>
+        </header>
+
+        <div class="stack" data-stack>
+          <article class="stack__card" style="--bg:#ffe3e3;--c:var(--coral)">
+            <div class="stack__text">
+              <span class="stack__num">01</span>
+              <h3>Англійська зануренням</h3>
+              <p>Дошкільнята ще не читають, але розуміють викладача з першого заняття — завдяки мові жестів, яскравим матеріалам і наочним образам. Наші діти навіть думають англійською.</p>
+              <ul class="tags"><li>Hello Song</li><li>Flashcards</li><li>Role play</li></ul>
             </div>
-            <div class="pad-pill-card">
-              <span class="pad-pill-icon">👩‍🏫</span>
-              <span>Вчитель англійської + вихователь</span>
+            <figure class="stack__img"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60442e75c9e00105b66fa_optimized_1248_c1248x832-0x0" alt="Заняття англійською в Paddington" loading="lazy"></figure>
+          </article>
+          <article class="stack__card" style="--bg:#e3f4ff;--c:var(--sky-d)">
+            <div class="stack__text">
+              <span class="stack__num">02</span>
+              <h3>Пізнавальне середовище</h3>
+              <p>Особливий формат творчої взаємодії дорослого з дітьми: насичений день, у якому малюки граються, досліджують, комунікують і вигадують.</p>
+              <ul class="tags"><li>Сенсорика</li><li>Експерименти</li><li>Командні ігри</li></ul>
             </div>
-            <div class="pad-pill-card">
-              <span class="pad-pill-icon">🍎</span>
-              <span>Корисний ланч & English Tea-Time</span>
+            <figure class="stack__img"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60477b3473a000ff919fd_optimized_1248_c1248x831-0x0" alt="Розвивальні ігри" loading="lazy"></figure>
+          </article>
+          <article class="stack__card" style="--bg:#fff1c9;--c:var(--sun-d)">
+            <div class="stack__text">
+              <span class="stack__num">03</span>
+              <h3>Арт-студії та майстер-класи</h3>
+              <p>Творчість пробуджує фантазію, формує почуття прекрасного, піднімає самооцінку й розвиває дрібну моторику.</p>
+              <ul class="tags"><li>Малювання</li><li>Ліплення</li><li>Аплікація</li></ul>
             </div>
-            <div class="pad-pill-card">
-              <span class="pad-pill-icon">☀️</span>
-              <span>Закритий ігровий майданчик</span>
+            <figure class="stack__img"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d0bb7c0c3f1400101cbc49_optimized_1009_c752x752-110x33" alt="Арт-студія" loading="lazy"></figure>
+          </article>
+          <article class="stack__card" style="--bg:#e2f8ea;--c:var(--grass)">
+            <div class="stack__text">
+              <span class="stack__num">04</span>
+              <h3>Підготовка до школи</h3>
+              <p>Через образне мислення вчимо висловлювати думку, запам'ятовувати, логічно й творчо розв'язувати задачі, читати, писати й рахувати.</p>
+              <ul class="tags"><li>Читання</li><li>Логіка</li><li>Математика</li></ul>
             </div>
-          </div>
-        </div>
-
-          <div class="pad-hero-visual">
-          <div class="pad-hero-main-card">
-            <img src="https://instagram.frwn2-1.fna.fbcdn.net/v/t51.82787-15/657277503_17950928235105885_4367943851817617634_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=Mzg1OTk5NDA5ODc0OTE5Mjk5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=v8hSUzYqWwgQ7kNvwHm1mhZ&_nc_oc=AdpBHFKp2AmWtLvEHToItVZm4NqFqotIp2YZoEBsFiXUyiIgs2FH68lvVzF0PZ7VnS8&_nc_zt=23&_nc_ht=instagram.frwn2-1.fna&_nc_gid=At9LbFke3BIMUzYA0oBMQA&_nc_ss=7b6a8&oh=00_AQOMkUviLCv_iXFXZacvEcxmDB2PpMgzfNgUPLvHwRTAQQ&oe=6AC84E9F" alt="Дітки у просторі Падінгтон">
-         
-          </div>
-
-          <div class="pad-hero-float-tag-top">
-            🇬🇧 Англійська з першого дня! 🐾
-          </div>
-
-          <div class="pad-hero-float-card-bot">
-            <div style="font-size: 32px;">🏰</div>
-            <div>
-              <strong style="font-size: 15px; display: block;">вул. Героїв Маріуполя, 4-М</strong>
-              <span style="font-size: 13px; color: var(--pad-text-muted);">Затишний зелений дворик</span>
+            <figure class="stack__img"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d602c454d231000f51d7fa_optimized_930_c930x1395-0x0" alt="Підготовка до школи" loading="lazy"></figure>
+          </article>
+          <article class="stack__card" style="--bg:#efe9ff;--c:var(--berry)">
+            <div class="stack__text">
+              <span class="stack__num">05</span>
+              <h3>Дитячий фітнес</h3>
+              <p>Продумана дитяча фізкультура: зміцнює здоров'я, формує правильні рухи, поставу, ходу — і навіть рівний почерк та чітке мовлення.</p>
+              <ul class="tags"><li>Постава</li><li>Координація</li><li>Естафети</li></ul>
             </div>
-          </div>
+            <figure class="stack__img"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d605d854d231000f51dc60_optimized_930_c930x930-0x0" alt="Дитячий фітнес" loading="lazy"></figure>
+          </article>
+          <article class="stack__card" style="--bg:#ffe6f3;--c:var(--pink)">
+            <div class="stack__text">
+              <span class="stack__num">06</span>
+              <h3>Логоритміка</h3>
+              <p>Ігри, вірші, музика й рух ставлять правильну, красиву та плавну вимову, тренують слух, пам'ять, увагу та творчі здібності.</p>
+              <ul class="tags"><li>Музика</li><li>Вимова</li><li>Ритм</li></ul>
+            </div>
+            <figure class="stack__img"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/658589c5515fdd000fabecf3_optimized_1248_c1248x832-0x0" alt="Логоритміка" loading="lazy"></figure>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Веселі сліди лапок Падінгтона на фоні -->
-      <div class="pad-paw-trail pad-paw-trail-hero" aria-hidden="true">
-        <span class="pad-paw-item">🐾</span>
-        <span class="pad-paw-item">🐾</span>
-        <span class="pad-paw-item">🐾</span>
-        <span class="pad-paw-item">🐾</span>
-        <span class="pad-paw-item">🐾</span>
-        <span class="pad-paw-item">🐾</span>
-      </div>
-    </div>
-  </section>
+    <!-- ============ ВІКОВІ ГРУПИ ============ -->
+    <section class="section ages" id="ages">
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Групи за віком</span>
+          <h2 class="title" data-split>Програма, що <span class="hl hl--grass">росте разом</span> з дитиною</h2>
+        </header>
 
-  <!-- ================= ТЕСТ ДЛЯ БАТЬКІВ ================= -->
-  <section id="quiz" class="pad-quiz-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-gold">🧩 Експрес-діагностика</span>
-        <h2 class="pad-section-title">Чи готовий ваш малюк до садочка та англійської?</h2>
-        <p class="pad-section-desc">
-          Дайте відповідь на 4 прості запитання та отримайте персональні рекомендації педагогів щодо легкої адаптації дитини без стресу та сліз.
-        </p>
-      </div>
-
-      <div class="pad-quiz-box">
-        <div id="padQuizActive">
-          <div class="pad-quiz-header">
-            <span id="padQuizCount">Питання 1 з 4</span>
-            <span>🧸 Paddington Parent Check</span>
-          </div>
-
-          <h3 id="padQuizTitle" class="pad-quiz-q-title">Завантаження запитання...</h3>
-
-          <div id="padQuizOptions" class="pad-quiz-options">
-            <!-- Генерується через JS -->
-          </div>
-
-          <div style="display: flex; justify-content: flex-end;">
-            <button id="padQuizNext" class="pad-btn pad-btn-gold" disabled>Далі →</button>
-          </div>
-        </div>
-
-        <div id="padQuizResult" class="pad-quiz-result">
-          <div style="font-size: 48px; margin-bottom: 12px;">🎉</div>
-          <h3 id="padResultTitle" style="font-size: 24px; margin-bottom: 14px;">Результат</h3>
-          <p id="padResultDesc" style="color: var(--pad-text-muted); font-size: 16px; max-width: 620px; margin: 0 auto 26px auto; line-height: 1.65;"></p>
-          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-            <button class="pad-btn pad-btn-red pad-btn-lg" onclick="openPadModal('Запис на пробне знайомство після тесту')">
-              Записатися на пробний день 🧸
-            </button>
-            <button id="padQuizRestart" class="pad-btn pad-btn-outline">
-              Пройти знову ↻
-            </button>
-          </div>
+        <div class="ages__grid">
+          <article class="age age--1" data-reveal data-tilt data-glare>
+            <div class="age__inner">
+              <span class="age__years">2–4</span>
+              <h3>Early Birds</h3>
+              <p>Всебічний розвиток у грі та м'яка адаптація до простору й нових друзів.</p>
+              <button class="age__btn" data-open-modal="Група Early Birds (2–4 роки)" data-interest="Early Birds">Записатися</button>
+            </div>
+            <span class="age__bird" aria-hidden="true"></span>
+          </article>
+          <article class="age age--2" data-reveal data-tilt data-glare>
+            <div class="age__inner">
+              <span class="age__years">4–5</span>
+              <h3>Smart</h3>
+              <p>Навчання, логіка і цифри, творчість та ігри — англійською.</p>
+              <button class="age__btn" data-open-modal="Група Smart (4–5 років)" data-interest="Smart">Записатися</button>
+            </div>
+          </article>
+          <article class="age age--3" data-reveal data-tilt data-glare>
+            <div class="age__inner">
+              <span class="age__years">5–6</span>
+              <h3>Preschool</h3>
+              <p>Підготовка до школи: математика, розвиток мовлення, читання та аналітичне мислення.</p>
+              <button class="age__btn" data-open-modal="Група Preschool (5–6 років)" data-interest="Preschool">Записатися</button>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="pad-paw-divider" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span></div>
+    <!-- ============ НАШ ДЕНЬ (дорога) ============ -->
+    <section class="section day" id="day" data-meteors="14" data-spot>
+      <div class="container">
+        <header class="head">
+          <span class="chip chip--light" data-reveal>Один день у Paddington</span>
+          <h2 class="title title--light" data-split>Ранкова зміна <span class="hl hl--coral">9:00 – 13:00</span></h2>
+          <p class="lead lead--light" data-reveal>Друга зміна — з 14:00 до 18:00 за тим самим насиченим ритмом.</p>
+        </header>
 
-  <!-- ================= 6 КЛЮЧОВИХ НАПРЯМКІВ РОЗВИТКУ ================= -->
-  <section id="programs" class="pad-programs-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-blue">🌟 Всебічний розвиток</span>
-        <h2 class="pad-section-title">6 ключових напрямків простору «Падінгтон»</h2>
-        <p class="pad-section-desc">
-          Ми поєднали найкращі методики раннього розвитку дитини, білінгвальну освіту та пізнавальні студії.
-        </p>
-      </div>
-
-      <div class="pad-programs-grid">
-
-        <!-- Напрямок 1 -->
-        <div class="pad-program-card">
-          <div class="pad-card-media">
-            <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60442e75c9e00105b66fa_optimized_1248_c1248x832-0x0" alt="Англійська мова зануренням">
-            <span class="pad-card-badge">🇬🇧 Bilingual Kids</span>
-          </div>
-          <div class="pad-card-body">
-            <h3 class="pad-card-title">Англійська мова та мовний супровід</h3>
-            <p class="pad-card-desc">
-              У «Падінгтоні» виховують двомовних малюків! Дошкільнята ще не вміють читати, але розуміють викладача завдяки наочним образам, пісням, мові жестів та повному зануренню в англомовне середовище.
-            </p>
-            <ul class="pad-card-points">
-              <li>🐾 Вивчення слів через живе спілкування та гру</li>
-              <li>🐾 Британська вимова та пісні Super Simple Songs</li>
-              <li>🐾 Діти починають думати англійською природно</li>
-            </ul>
-            <button class="pad-btn pad-btn-gold" onclick="openPadModal('Курс: Англійська мова у Падінгтоні')">Дізнатися більше</button>
-          </div>
+        <div class="day__clock" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="96" fill="#2b1d10"/>
+            <circle cx="100" cy="100" r="88" fill="#d9a441"/>
+            <circle cx="100" cy="100" r="80" fill="#fff4dc"/>
+            <g class="day__ticks" stroke="#3b2614" stroke-linecap="round">
+              <path d="M100 26v12M100 162v12M26 100h12M162 100h12" stroke-width="5"/>
+              <path d="M137 36l-5 9M164 63l-9 5M164 137l-9-5M137 164l-5-9M63 164l5-9M36 137l9-5M36 63l9 5M63 36l5 9" stroke-width="3"/>
+            </g>
+            <text x="100" y="72" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="13" fill="#7a5233">Paddington</text>
+            <g data-clock-h style="transform-origin:100px 100px"><path d="M100 100V58" stroke="#1d130a" stroke-width="7" stroke-linecap="round"/></g>
+            <g data-clock-m style="transform-origin:100px 100px"><path d="M100 100V36" stroke="#1d130a" stroke-width="4" stroke-linecap="round"/></g>
+            <circle cx="100" cy="100" r="6" fill="#c8102e"/>
+          </svg>
+          <span data-clock-label>09:00</span>
         </div>
 
-        <!-- Напрямок 2 -->
-        <div class="pad-program-card">
-          <div class="pad-card-media">
-            <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60477b3473a000ff919fd_optimized_1248_c1248x831-0x0" alt="Пізнавально-розвиваюче середовище">
-            <span class="pad-card-badge">🧩 Сенсорика & STEM</span>
-          </div>
-          <div class="pad-card-body">
-            <h3 class="pad-card-title">Пізнавально-розвивальне середовище</h3>
-            <p class="pad-card-desc">
-              Особливий формат організації взаємодії: малюки досліджують світ, експериментують, будують моделі, вивчають кольори, геометричні фігури та розвивають просторову уяву.
-            </p>
-            <ul class="pad-card-points">
-              <li>🐾 Сенсорні столики та тактильні матеріали</li>
-              <li>🐾 Логічні лабіринти, головоломки та конструювання</li>
-              <li>🐾 Дослідження природи та навколишнього світу</li>
-            </ul>
-            <button class="pad-btn pad-btn-outline" onclick="openPadModal('Напрямок: Пізнавальне середовище')">Дізнатися більше</button>
-          </div>
-        </div>
+        <div class="road" data-road>
+          <svg class="road__svg" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-hidden="true">
+            <path class="road__base" d="M500 0 C 500 120, 160 140, 160 260 S 840 420, 840 560 S 160 720, 160 840 S 840 1000, 840 1140 S 500 1300, 500 1400"/>
+            <path class="road__draw" data-road-path d="M500 0 C 500 120, 160 140, 160 260 S 840 420, 840 560 S 160 720, 160 840 S 840 1000, 840 1140 S 500 1300, 500 1400"/>
+          </svg>
+          <span class="road__ball" data-road-ball aria-hidden="true"><svg viewBox="0 0 120 70"><rect x="2" y="2" width="114" height="56" rx="8" fill="#c8102e"/><rect x="2" y="30" width="114" height="3" fill="#8e0b20"/><g fill="#ffe6b3"><rect x="28" y="8" width="18" height="16" rx="2"/><rect x="50" y="8" width="18" height="16" rx="2"/><rect x="72" y="8" width="18" height="16" rx="2"/><rect x="94" y="8" width="18" height="16" rx="2"/><rect x="36" y="37" width="18" height="14" rx="2"/><rect x="58" y="37" width="18" height="14" rx="2"/><rect x="80" y="37" width="18" height="14" rx="2"/></g><rect x="6" y="8" width="18" height="8" rx="1" fill="#1a1a1a"/><rect x="6" y="20" width="18" height="16" rx="2" fill="#ffe6b3"/><circle cx="26" cy="60" r="9" fill="#1e1e1e"/><circle cx="92" cy="60" r="9" fill="#1e1e1e"/><circle cx="26" cy="60" r="3.5" fill="#999"/><circle cx="92" cy="60" r="3.5" fill="#999"/></svg></span>
 
-        <!-- Напрямок 3 -->
-        <div class="pad-program-card">
-          <div class="pad-card-media">
-            <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d602c454d231000f51d7fa_optimized_930_c930x1395-0x0" alt="Підготовка до школи">
-            <span class="pad-card-badge">🎓 Pre-School 4–6 років</span>
-          </div>
-          <div class="pad-card-body">
-            <h3 class="pad-card-title">Підготовка до Нової Української Школи</h3>
-            <p class="pad-card-desc">
-              Комплексна підготовка майбутніх першокласників: математичні навички, аналітичне мислення, раннє читання за системою Phonics, підготовка руки до письма та впевненість у собі.
-            </p>
-            <ul class="pad-card-points">
-              <li>🐾 Лічба, порівняння, задачі на кмітливість</li>
-              <li>🐾 Читання по складах та звуковий аналіз слів</li>
-              <li>🐾 Розвиток концентрації, уваги та посидючості</li>
-            </ul>
-            <button class="pad-btn pad-btn-gold" onclick="openPadModal('Курс: Підготовка до школи у Падінгтоні')">Дізнатися більше</button>
-          </div>
-        </div>
-
-        <!-- Напрямок 4 -->
-        <div class="pad-program-card">
-          <div class="pad-card-media">
-            <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d0bb7c0c3f1400101cbc49_optimized_1009_c752x752-110x33" alt="Артстудії та майстер-класи">
-            <span class="pad-card-badge">🎨 Art & Creativity</span>
-          </div>
-          <div class="pad-card-body">
-            <h3 class="pad-card-title">Артстудії та творчі майстер-класи</h3>
-            <p class="pad-card-desc">
-              Заняття з творчості пробуджують фантазію дитини, формують почуття прекрасного та впевненість. Робота з глиною, пальчиковими фарбами, воском, природними матеріалами.
-            </p>
-            <ul class="pad-card-points">
-              <li>🐾 Нетрадиційні техніки малювання та ліплення</li>
-              <li>🐾 Розвиток дрібної моторики рук та координації</li>
-              <li>🐾 Створення власних шедеврів для домашньої виставки</li>
-            </ul>
-            <button class="pad-btn pad-btn-outline" onclick="openPadModal('Артстудія Падінгтон')">Дізнатися більше</button>
-          </div>
-        </div>
-
-        <!-- Напрямок 5 -->
-        <div class="pad-program-card">
-          <div class="pad-card-media">
-            <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d605d854d231000f51dc60_optimized_930_c930x930-0x0" alt="Дитячий фітнес">
-            <span class="pad-card-badge">🏃‍♂️ Active Kids</span>
-          </div>
-          <div class="pad-card-body">
-            <h3 class="pad-card-title">Дитячий фітнес та зміцнення постави</h3>
-            <p class="pad-card-desc">
-              Продумана дитяча фізкультура: зміцнюючі та оздоровчі рухові активності, формування правильної постави, рівної ходи та зміцнення імунітету в ігровій динамічній формі.
-            </p>
-            <ul class="pad-card-points">
-              <li>🐾 Вправи для профілактики плоскостопості та сколіозу</li>
-              <li>🐾 Веселі естафети, рухливі ігри англійською</li>
-              <li>🐾 Вправи на баланс, гнучкість та координацію</li>
-            </ul>
-            <button class="pad-btn pad-btn-gold" onclick="openPadModal('Дитячий фітнес')">Дізнатися більше</button>
-          </div>
-        </div>
-
-        <!-- Напрямок 6 -->
-        <div class="pad-program-card">
-          <div class="pad-card-media">
-            <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/658589c5515fdd000fabecf3_optimized_1396_c1396x930-0x0" alt="Логоритміка та музика">
-            <span class="pad-card-badge">🎵 Speech & Music</span>
-          </div>
-          <div class="pad-card-body">
-            <h3 class="pad-card-title">Логоритміка та розвиток мовлення</h3>
-            <p class="pad-card-desc">
-              Система вправ під музику та вірші, яка допомагає «поставити» правильну, чітку та красиву вимову. Логоритміка тренує артикуляційний апарат, слух, ритм та пам'ять.
-            </p>
-            <ul class="pad-card-points">
-              <li>🐾 Дихальна гімнастика та артикуляційні казки</li>
-              <li>🐾 Розвиток фонематичного слуху українською та англійською</li>
-              <li>🐾 Подолання мовленнєвих бар'єрів і сором'язливості</li>
-            </ul>
-            <button class="pad-btn pad-btn-outline" onclick="openPadModal('Логоритміка у Падінгтоні')">Дізнатися більше</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="pad-paw-divider" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span></div>
-
-  <!-- ================= ВІКОВІ ГРУПИ ================= -->
-  <section id="ages" class="pad-ages-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-gold">👶 Вікові категорії</span>
-        <h2 class="pad-section-title">Групи формуються строго за віком</h2>
-        <p class="pad-section-desc">
-          Програма та навантаження адаптовані під психофізіологічні особливості кожного етапу дитинства.
-        </p>
-      </div>
-
-      <div class="pad-ages-grid">
-        
-        <!-- Група 1 -->
-        <div class="pad-age-card">
-          <div class="pad-age-icon">🐣</div>
-          <span class="pad-age-range">2 – 3 роки</span>
-          <h3 class="pad-age-title">Малюки «Little Cubs»</h3>
-          <p class="pad-age-desc">
-            Перший крок у світ поза домівкою. М'яка адаптація, сенсорний розвиток, мова жестів, перші слова англійською через пісеньки, розвиток моторики та навичок самообслуговування.
-          </p>
-          <ul class="pad-card-points" style="margin-bottom: 24px;">
-            <li>🐾 До 6–8 діток у групі</li>
-            <li>🐾 Постійна турбота вихователя</li>
-            <li>🐾 Адаптація без сліз</li>
-          </ul>
-          <button class="pad-btn pad-btn-outline" onclick="openPadModal('Група: Малюки (2-3 роки)')">Записатися в групу</button>
-        </div>
-
-        <!-- Група 2 -->
-        <div class="pad-age-card highlighted">
-          <div class="pad-age-icon">🚀</div>
-          <span class="pad-age-range" style="color: var(--pad-blue);">3 – 4 роки</span>
-          <h3 class="pad-age-title">Середня група «Explorers»</h3>
-          <p class="pad-age-desc">
-            Вік бурхливого розвитку мовлення та «чомучок». Активні сюжетні ігри англійською, вивчення цифр, геометричних фігур, досліди, конструювання, дитячий фітнес та соціалізація.
-          </p>
-          <ul class="pad-card-points" style="margin-bottom: 24px;">
-            <li>🐾 До 8–10 дітей</li>
-            <li>🐾 Багатий словниковий запас</li>
-            <li>🐾 Спільні ігри та дружба</li>
-          </ul>
-          <button class="pad-btn pad-btn-gold" onclick="openPadModal('Група: Explorers (3-4 роки)')">Записатися в групу</button>
-        </div>
-
-        <!-- Група 3 -->
-        <div class="pad-age-card">
-          <div class="pad-age-icon">🎓</div>
-          <span class="pad-age-range">4 – 6 років</span>
-          <h3 class="pad-age-title">Старша група «Pre-School Stars»</h3>
-          <p class="pad-age-desc">
-            Комплексна підготовка до школи. Читання за методикою Phonics, рахунок, логіка, письмо, розмовна англійська, самостійність та високий емоційний інтелект для легкого старту в 1 класі.
-          </p>
-          <ul class="pad-card-points" style="margin-bottom: 24px;">
-            <li>🐾 Підготовка до школи НУШ</li>
-            <li>🐾 Читання англійською та українською</li>
-            <li>🐾 Аналітичне мислення</li>
-          </ul>
-          <button class="pad-btn pad-btn-outline" onclick="openPadModal('Група: Pre-School (4-6 років)')">Записатися в групу</button>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= РОЗКЛАД ДНЯ (TIMELINE) ================= -->
-  <section id="routine" class="pad-timeline-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-mint">⏰ Розпорядок дня</span>
-        <h2 class="pad-section-title">Один день у просторі «Падінгтон»</h2>
-        <p class="pad-section-desc">
-          Ранкова зміна з 09:00 до 13:00 насичена корисними заняттями, зміною активностей та радісними емоціями.
-        </p>
-      </div>
-
-      <div class="pad-timeline-wrapper">
-        
-        <div class="pad-timeline-item">
-          <div class="pad-timeline-dot">☀️</div>
-          <div class="pad-timeline-card">
-            <div class="pad-timeline-time">09:00 – 09:30</div>
-            <h3 class="pad-timeline-title">Warm Welcome & Morning Circle</h3>
-            <p class="pad-timeline-desc">Зустріч малюків, привітання піснею «Hello Song» англійською, визначення настрою дня та легка зарядка-розминка.</p>
-          </div>
-        </div>
-
-        <div class="pad-timeline-item">
-          <div class="pad-timeline-dot">🇬🇧</div>
-          <div class="pad-timeline-card">
-            <div class="pad-timeline-time">09:30 – 10:15</div>
-            <h3 class="pad-timeline-title">English Immersion & Sensory Play</h3>
-            <p class="pad-timeline-desc">Занурення в мовне середовище: інтерактивні ігри з картками, наочними фігурками, пальчикові ігри та веселі діалоги.</p>
-          </div>
-        </div>
-
-        <div class="pad-timeline-item">
-          <div class="pad-timeline-dot">🍎</div>
-          <div class="pad-timeline-card">
-            <div class="pad-timeline-time">10:15 – 10:45</div>
-            <h3 class="pad-timeline-title">Healthy Snack & English Tea-Time</h3>
-            <p class="pad-timeline-desc">Чаювання, корисні фрукти, печиво, розвиток культури поведінки за столом та навичок самообслуговування.</p>
-          </div>
-        </div>
-
-        <div class="pad-timeline-item">
-          <div class="pad-timeline-dot">🏃‍♂️</div>
-          <div class="pad-timeline-card">
-            <div class="pad-timeline-time">10:45 – 11:30</div>
-            <h3 class="pad-timeline-title">Kids Fitness & Logorhythmics</h3>
-            <p class="pad-timeline-desc">Дитяча оздоровча гімнастика, рухливі естафети, вправи для постави та музично-ритмічні логопедичні ігри.</p>
-          </div>
-        </div>
-
-        <div class="pad-timeline-item">
-          <div class="pad-timeline-dot">🎨</div>
-          <div class="pad-timeline-card">
-            <div class="pad-timeline-time">11:30 – 12:30</div>
-            <h3 class="pad-timeline-title">Art Workshop / Підготовка до школи</h3>
-            <p class="pad-timeline-desc">Творча майстерня (малювання, ліплення, аплікація) або інтелектуальний блок (математика, логіка, читання за віком).</p>
-          </div>
-        </div>
-
-        <div class="pad-timeline-item">
-          <div class="pad-timeline-dot">🌳</div>
-          <div class="pad-timeline-card">
-            <div class="pad-timeline-time">12:30 – 13:00</div>
-            <h3 class="pad-timeline-title">Outdoor Walk & Happy Goodbye</h3>
-            <p class="pad-timeline-desc">Прогулянка на закритому безпечному дитячому майданчику, підсумки дня та щаслива зустріч із батьками.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= БЕЗПЕКА ТА ТУРБОТА ================= -->
-  <section id="safety" class="pad-safety-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-red">🛡️ Спокій батьків</span>
-        <h2 class="pad-section-title">Безпека та комфорт понад усе</h2>
-        <p class="pad-section-desc">
-          Ми створили середовище, у якому ваша дитина перебуває під постійним наглядом і в повній безпеці.
-        </p>
-      </div>
-
-      <div class="pad-safety-grid">
-        
-        <div class="pad-safety-card">
-          <div class="pad-safety-icon">🛡️</div>
-          <h3>Власне укриття</h3>
-          <p>Облаштоване сертифіковане укриття розташоване безпосередньо під першим поверхом. Є сидячі місця, питна вода, іграшки та снеки.</p>
-        </div>
-
-        <div class="pad-safety-card">
-          <div class="pad-safety-icon">🌳</div>
-          <h3>Закритий майданчик</h3>
-          <p>Щоденні прогулянки на безпечному закритому майданчику у зеленому дворі без сторонніх осіб та транспорту.</p>
-        </div>
-
-        <div class="pad-safety-card">
-          <div class="pad-safety-icon">👩‍🏫</div>
-          <h3>Два педагоги на групу</h3>
-          <p>Одночасно працюють викладач англійської мови та вихователь-дошкільник. Кожен малюк отримує 100% уваги.</p>
-        </div>
-
-        <div class="pad-safety-card">
-          <div class="pad-safety-icon">✨</div>
-          <h3>Гігієна та чистота</h3>
-          <p>Щоденне кварцування приміщень, дезінфекція іграшок, провітрювання та екологічні дитячі меблі.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ТАРИФИ ТА АБОНЕМЕНТИ ================= -->
-  <section id="pricing" class="pad-pricing-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-gold">💳 Зручна оплата</span>
-        <h2 class="pad-section-title">Вартість відвідування простору «Падінгтон»</h2>
-        <p class="pad-section-desc">
-          Прозорі тарифи без прихованих доплат. У вартість включено всі навчальні матеріали, арт-засоби та ланч.
-        </p>
-      </div>
-
-      <div class="pad-pricing-grid">
-
-        <!-- Тариф 1 -->
-        <div class="pad-price-card">
-          <h3 class="pad-price-name">Разовий день</h3>
-          <div class="pad-price-val">680 <span>грн</span></div>
-          <div class="pad-price-period">за 1 день перебування (4 години)</div>
-
-          <ul class="pad-price-features">
-            <li>🐾 Перебування з 09:00 до 13:00</li>
-            <li>🐾 Всі розвиваючі блоки та англійська</li>
-            <li>🐾 Здоровий ланч & чаювання</li>
-            <li>🐾 Прогулянка на закритому майданчику</li>
-          </ul>
-
-          <button class="pad-btn pad-btn-outline" onclick="openPadModal('Тариф: Разовий день (680 грн)')">Обрати тариф</button>
-        </div>
-
-        <!-- Тариф 2 (Популярний) -->
-        <div class="pad-price-card featured">
-          <span class="pad-popular-tag">Найкращий вибір ⭐</span>
-          <h3 class="pad-price-name">Абонемент «10 днів»</h3>
-          <div class="pad-price-val">6 400 <span>грн</span></div>
-          <div class="pad-price-period">640 грн / день (економія 400 грн)</div>
-
-          <ul class="pad-price-features">
-            <li>🐾 Гнучкий графік: 2–3 рази на тиждень</li>
-            <li>🐾 Збереження місця в групі</li>
-            <li>🐾 Всі матеріали та ланчі включено</li>
-            <li>🐾 Щоденний фотозвіт батькам у Viber/Telegram</li>
-            <li>🐾 Психологічний супровід адаптації</li>
-          </ul>
-
-          <button class="pad-btn pad-btn-gold" onclick="openPadModal('Абонемент на 10 днів (6400 грн)')">Замовити абонемент</button>
-        </div>
-
-        <!-- Тариф 3 -->
-        <div class="pad-price-card">
-          <h3 class="pad-price-name">Абонемент «Місяць»</h3>
-          <div class="pad-price-val">11 800 <span>грн</span></div>
-          <div class="pad-price-period">20 днів (590 грн/день — максимальна вигода)</div>
-
-          <ul class="pad-price-features">
-            <li>🐾 Повний місяць щоденного розвитку</li>
-            <li>🐾 Найвища динаміка засвоєння англійської</li>
-            <li>🐾 Повна підготовка до школи</li>
-            <li>🐾 Безкоштовний суботній speaking клуб</li>
-          </ul>
-
-          <button class="pad-btn pad-btn-outline" onclick="openPadModal('Абонемент на місяць (11800 грн)')">Обрати тариф</button>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ФОТОГАЛЕРЕЯ ================= -->
-  <section id="gallery" class="pad-gallery-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-gold">📸 Наші будні</span>
-        <h2 class="pad-section-title">Щасливі моменти у «Падінгтоні»</h2>
-        <p class="pad-section-desc">
-          Подивіться, як проходять наші заняття, творчі майстер-класи та веселі ігри. Більше фото та відео — у нашому Instagram!
-        </p>
-      </div>
-
-      <div class="pad-gallery-grid">
-        <div class="pad-gallery-item">
-          <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60442e75c9e00105b66fa_optimized_998_c998x666-0x0" alt="Ігри у Падінгтоні" loading="lazy">
-        </div>
-        <div class="pad-gallery-item">
-          <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60477b3473a000ff919fd_optimized_998_c998x664-0x0" alt="Творчість дітей" loading="lazy">
-        </div>
-        <div class="pad-gallery-item">
-          <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d602c454d231000f51d7fa_optimized_930_c930x1395-0x0" alt="Заняття за столиками" loading="lazy">
-        </div>
-        <div class="pad-gallery-item">
-          <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d605d854d231000f51dc60_optimized_930_c930x930-0x0" alt="Прогулянка на майданчику" loading="lazy">
-        </div>
-        <div class="pad-gallery-item">
-          <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/658589c5515fdd000fabecf3_optimized_1248_c1248x832-0x0" alt="Англійська мова для малят" loading="lazy">
-        </div>
-        <div class="pad-gallery-item">
-          <img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d0bb7c0c3f1400101cbc49_optimized_1009_c752x752-110x33" alt="Артстудія" loading="lazy">
+          <ol class="road__stops">
+            <li class="stop stop--l" style="--c:var(--sun)"><span class="stop__time">09:00</span><h3>Warm Welcome</h3><p>Зустріч, «Hello Song», настрій дня та легка розминка.</p></li>
+            <li class="stop stop--r" style="--c:var(--coral)"><span class="stop__time">09:30</span><h3>English Immersion</h3><p>Ігри з картками, фігурками, пальчикові ігри та веселі діалоги.</p></li>
+            <li class="stop stop--l" style="--c:var(--grass)"><span class="stop__time">10:15</span><h3>Snack &amp; Tea-Time</h3><p>Ланч і чаювання, культура поведінки за столом, самообслуговування.</p></li>
+            <li class="stop stop--r" style="--c:var(--berry)"><span class="stop__time">10:45</span><h3>Fitness &amp; Rhythm</h3><p>Оздоровча гімнастика, естафети та логоритміка.</p></li>
+            <li class="stop stop--l" style="--c:var(--pink)"><span class="stop__time">11:30</span><h3>Art / School Prep</h3><p>Творча майстерня або інтелектуальний блок за віком.</p></li>
+            <li class="stop stop--r" style="--c:var(--sky-d)"><span class="stop__time">12:30</span><h3>Outdoor &amp; Goodbye</h3><p>Прогулянка на закритому майданчику та зустріч із батьками.</p></li>
+          </ol>
         </div>
       </div>
+    </section>
 
-      <div style="text-align: center; margin-top: 36px;">
-        <a href="https://www.instagram.com/padington_by_1kyivcourses/" target="_blank" rel="noopener noreferrer" class="pad-btn pad-btn-gold pad-btn-lg">
-          Переглянути Instagram @padington_by_1kyivcourses 📲
-        </a>
+    <!-- ============ ПЕРЕВАГИ ============ -->
+    <section class="section perks" id="perks">
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Спокій для батьків</span>
+          <h2 class="title" data-split>Безпечно, тепло <span class="hl hl--berry">і цікаво</span></h2>
+        </header>
+        <div class="perks__grid">
+          <article class="perk" style="--c:var(--coral)" data-reveal>
+            <span class="perk__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor" opacity=".18"/><path d="M14 22h20M14 28h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M34 26l4 4-4 4" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Англомовне середовище</h3><p>Все пояснюємо та граємо англійською — малюки вчаться з цікавістю й швидко.</p>
+          </article>
+          <article class="perk" style="--c:var(--berry)" data-reveal>
+            <span class="perk__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor" opacity=".18"/><circle cx="18" cy="20" r="5" fill="currentColor"/><circle cx="31" cy="20" r="5" fill="currentColor"/><path d="M10 36c2-6 14-6 16 0M23 36c2-6 14-6 16 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+            <h3>Два педагоги на групу</h3><p>Викладач англійської та вихователь-дошкільник. До 10 діток — завжди під наглядом.</p>
+          </article>
+          <article class="perk" style="--c:var(--grass)" data-reveal>
+            <span class="perk__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor" opacity=".18"/><path d="M24 12v24M16 20l8-8 8 8M14 36h20" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Закритий майданчик</h3><p>Щоденна прогулянка на безпечному й цікавому майданчику без сторонніх.</p>
+          </article>
+          <article class="perk" style="--c:var(--sun-d)" data-reveal>
+            <span class="perk__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor" opacity=".18"/><path d="M15 25c3 5 15 5 18 0" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="19" r="2.5" fill="currentColor"/><circle cx="30" cy="19" r="2.5" fill="currentColor"/></svg></span>
+            <h3>Швидка адаптація</h3><p>Знаходимо персональний підхід і м'яко знайомимо з простором та дітками.</p>
+          </article>
+          <article class="perk" style="--c:var(--sky-d)" data-reveal>
+            <span class="perk__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor" opacity=".18"/><path d="M24 11l11 4v9c0 7-5 11-11 13-6-2-11-6-11-13v-9z" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M19 24l4 4 7-8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Власне укриття</h3><p>Під першим поверхом: питна вода, снеки, сидячі місця — заняття тривають спокійно.</p>
+          </article>
+          <article class="perk" style="--c:var(--pink)" data-reveal>
+            <span class="perk__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor" opacity=".18"/><path d="M24 35s-11-6.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 35 21c0 7.5-11 14-11 14z" fill="currentColor"/></svg></span>
+            <h3>Щасливе дитинство</h3><p>Інтелектуальний, фізичний, соціальний і творчий розвиток в одному просторі.</p>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= ВІДГУКИ БАТЬКІВ ================= -->
-  <section id="reviews" class="pad-reviews-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-gold">💬 Теплі слова</span>
-        <h2 class="pad-section-title">Що говорять батьки про «Падінгтон»</h2>
-        <p class="pad-section-desc">
-          Думки мам і тат, чиї діти вже відвідують наш англомовний простір.
-        </p>
+    <!-- ============ ГАЛЕРЕЯ (drag) ============ -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Моменти</span>
+          <h2 class="title" data-split>Розклади наші <span class="hl hl--coral">фото</span></h2>
+          <p class="lead" data-reveal>Перетягуйте полароїди — як на справжньому столі.</p>
+        </header>
       </div>
+      <div class="board" data-board>
+        <figure class="polaroid" style="--r:-8deg;--x:6%;--y:8%"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/658589c5515fdd000fabecf3_optimized_1248_c1248x832-0x0" alt="Музичне заняття" draggable="false"><figcaption>Best friends ♥</figcaption></figure>
+        <figure class="polaroid" style="--r:6deg;--x:28%;--y:2%"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60442e75c9e00105b66fa_optimized_998_c998x666-0x0" alt="Гра англійською" draggable="false"><figcaption>Let's play!</figcaption></figure>
+        <figure class="polaroid" style="--r:-4deg;--x:52%;--y:12%"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d0bb7c0c3f1400101cbc49_optimized_1009_c752x752-110x33" alt="Творчість" draggable="false"><figcaption>Little artists</figcaption></figure>
+        <figure class="polaroid" style="--r:9deg;--x:74%;--y:4%"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac4f3db22075f4b4346104_optimized_1280_c1280x851-0x0.webp" alt="Заняття дошкільнят" draggable="false"><figcaption>ABC time</figcaption></figure>
+        <figure class="polaroid" style="--r:3deg;--x:16%;--y:46%"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d605d854d231000f51dc60_optimized_930_c930x930-0x0" alt="Фітнес" draggable="false"><figcaption>Move &amp; grow</figcaption></figure>
+        <figure class="polaroid" style="--r:-7deg;--x:40%;--y:50%"><img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/68ac5356b22075f4b434731f_optimized_960_c960x1280-0x0.webp" alt="English Summer Camp" draggable="false"><figcaption>Summer fun</figcaption></figure>
+        <figure class="polaroid" style="--r:5deg;--x:64%;--y:44%"><img src="https://res2.weblium.site/res/649aa7a300f285000ff48c3c/64d60477b3473a000ff919fd_optimized_998_c998x664-0x0" alt="Розвивальні ігри" draggable="false"><figcaption>Discover</figcaption></figure>
+      </div>
+    </section>
 
-      <div class="pad-reviews-grid">
+    <!-- ============ ЯК ПОТРАПИТИ (квитки) ============ -->
+    <section class="section join" id="join">
+      <i class="doodle doodle--cup" aria-hidden="true"></i>
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Next stop — Paddington</span>
+          <h2 class="title" data-split>Чотири зупинки <span class="hl hl--coral">до першого дня</span></h2>
+        </header>
+        <div class="join__line" aria-hidden="true"><span data-join-fill></span></div>
+        <div class="join__grid">
+          <article class="ticket" style="--i:0">
+            <div class="ticket__main">
+              <span class="ticket__kicker">Platform 1</span>
+              <h3>Заявка</h3>
+              <p>Залиште заявку або зателефонуйте — розкажемо про групи й вільні місця.</p>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span>1</span><small>Hello!</small><i class="ticket__code"></i>
+            </div>
+          </article>
+          <article class="ticket" style="--i:1">
+            <div class="ticket__main">
+              <span class="ticket__kicker">Platform 2</span>
+              <h3>Екскурсія</h3>
+              <p>Приходьте з малюком на чай: покажемо класи, майданчик і познайомимо з педагогами.</p>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span>2</span><small>Tea time</small><i class="ticket__code"></i>
+            </div>
+          </article>
+          <article class="ticket" style="--i:2">
+            <div class="ticket__main">
+              <span class="ticket__kicker">Platform 3</span>
+              <h3>Адаптація</h3>
+              <p>М'яко знайомимо з групою — у своєму темпі, з персональним підходом.</p>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span>3</span><small>Step by step</small><i class="ticket__code"></i>
+            </div>
+          </article>
+          <article class="ticket" style="--i:3">
+            <div class="ticket__main">
+              <span class="ticket__kicker">Platform 4</span>
+              <h3>Welcome aboard!</h3>
+              <p>Перший повноцінний день у Paddington. Далі — англійська щодня.</p>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span>4</span><small>Lovely!</small><i class="ticket__code"></i>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <div class="pad-review-card">
-          <div class="pad-review-stars">★★★★★</div>
-          <p class="pad-review-text">
-            «Безмежно вдячна вихователям за турботу та гарну англійську! Віолетта біжить сюди щоранку з радістю. Вдома постійно наспівує пісеньки англійською та рахує іграшки. Дуже затишний простір і прекрасна атмосфера!»
-          </p>
-          <div class="pad-review-author-box">
-            <div class="pad-review-avatar">КС</div>
-            <div>
-              <strong style="display:block; font-size: 15px;">Катерина Сергієнко</strong>
-              <span style="font-size: 13px; color: var(--pad-text-muted);">мама Віолетти (3.5 роки)</span>
+    <!-- ============ ВАРТІСТЬ ============ -->
+    <section class="section price" id="price">
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Вартість</span>
+          <h2 class="title" data-split>Чесно і <span class="hl hl--sun">просто</span></h2>
+          <p class="lead" data-reveal>Міні-групи 5–10 діток · 4 години · перерва на ланч і чаювання</p>
+        </header>
+
+        <div class="shifts" data-reveal>
+          <div class="shift"><span class="shift__icon shift__icon--sun"></span><div><b>Перша зміна</b><span>09:00 – 13:00</span></div></div>
+          <div class="shift"><span class="shift__icon shift__icon--moon"></span><div><b>Друга зміна</b><span>14:00 – 18:00</span></div></div>
+        </div>
+
+        <div class="jar jar--big" aria-hidden="true" data-jar>
+          <i class="jar__lid"></i><i class="jar__body"><b>Marmalade</b><small>est. Paddington</small></i>
+        </div>
+        <div class="price__grid">
+          <article class="pcard" data-reveal data-tilt data-glare>
+            <span class="pcard__label">Разове відвідування</span>
+            <div class="pcard__sum"><b data-price="680">680</b><span>грн / день</span></div>
+            <ul><li>4 години насиченого дня</li><li>Англійська + розвиток за віком</li><li>Ланч і чаювання</li></ul>
+            <button class="pill-btn pill-btn--navy pill-btn--block" data-open-modal="Разове відвідування Paddington" data-interest="Разове відвідування">Записатися</button>
+          </article>
+          <article class="pcard pcard--hot" data-reveal data-tilt data-glare data-beam="#d7263d,#f39c27">
+            <span class="pcard__ribbon">Вигідніше на 400 грн</span>
+            <span class="pcard__label">Абонемент на 10 днів</span>
+            <div class="pcard__sum"><b data-price="6400">6 400</b><span>грн / 10 днів</span></div>
+            <ul><li>640 грн замість 680 за день</li><li>Усі напрями та арт-класи</li><li>Ланч і чаювання щодня</li></ul>
+            <button class="pill-btn pill-btn--red pill-btn--block" data-open-modal="Абонемент Paddington на 10 днів" data-interest="Абонемент" data-confetti>Обрати абонемент</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ВІДГУКИ ============ -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Батьки про нас</span>
+          <h2 class="title" data-split>Говорять <span class="hl hl--grass">мами</span></h2>
+        </header>
+        <div class="reviews__grid">
+          <figure class="bubble-review" style="--c:var(--coral)" data-reveal>
+            <blockquote>Безмежно вдячна за гарну англійську — дитині завжди було цікаво. Віолетта отримала багато знань! Щиро дякую!</blockquote>
+            <figcaption><b>Катерина Сергієнко</b><span>мама студентки групи для дошкільнят</span></figcaption>
+          </figure>
+          <figure class="bubble-review" style="--c:var(--berry)" data-reveal>
+            <blockquote>Дякуємо чудовій команді супер-вожатих! Вже вдруге з вами — і вдруге позитивні емоції переповнюють. Дякуємо за драйв, щирість і любов до наших дітей!</blockquote>
+            <figcaption><b>Діана Гнаб</b><span>мама учасниці English Summer Camp</span></figcaption>
+          </figure>
+          <figure class="bubble-review" style="--c:var(--grass)" data-reveal>
+            <blockquote>Перші Київські Курси з моєю родиною вже багато років. Я тут вчилася, а тепер з упевненістю довіряю Курсам своїх дітей.</blockquote>
+            <figcaption><b>Юлія Зозуляк</b><span>відгук на Google · ★★★★★</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section kfaq" id="faq">
+      <div class="container">
+        <header class="head head--center">
+          <span class="chip" data-reveal>Питання батьків</span>
+          <h2 class="title" data-split>Коротко <span class="hl hl--berry">про важливе</span></h2>
+        </header>
+        <div class="kfaq__layout">
+        <aside class="bearnote" data-reveal>
+          <img src="./src/img/paddington-bear.png" alt="" width="665" height="559" loading="lazy">
+          <div class="bearnote__bubble">
+            <b>Ще є питання?</b>
+            <p>Зателефонуйте — розповімо все, як за чашкою чаю.</p>
+            <div class="bearnote__links">
+              <a href="tel:+380688829988">(068) 88 299 88</a>
+              <a href="tel:+380673816438">(067) 38 164 38</a>
             </div>
           </div>
+          <span class="bearnote__tag">Please look after this bear. Thank you.</span>
+        </aside>
+        <div class="kfaq__inner">
+        <details class="kfaq__item" data-reveal><summary>З якого віку можна прийти?<i></i></summary><p>Приймаємо малюків від 2 до 6 років. Групи формуються за віком: Early Birds (2–4), Smart (4–5) та Preschool (5–6).</p></details>
+        <details class="kfaq__item" data-reveal><summary>Дитина не знає англійської — це проблема?<i></i></summary><p>Зовсім ні. Малюки розуміють викладача з першого дня завдяки жестам, наочним матеріалам та грі — це метод занурення.</p></details>
+        <details class="kfaq__item" data-reveal><summary>Скільки дітей у групі й хто з ними працює?<i></i></summary><p>У міні-групі 5–10 діток. Одночасно працюють викладач англійської та вихователь-дошкільник.</p></details>
+        <details class="kfaq__item" data-reveal><summary>Що буде під час повітряної тривоги?<i></i></summary><p>Укриття розташоване під першим поверхом: є питна вода, снеки та сидячі місця. Педагоги спокійно переводять дітей і продовжують ігри.</p></details>
+        <details class="kfaq__item" data-reveal><summary>Чи можна прийти на екскурсію?<i></i></summary><p>Так! Залиште заявку — ми зателефонуємо, підкажемо локацію й узгодимо зручний час, щоб ви з малюком познайомилися з простором.</p></details>
         </div>
-
-        <div class="pad-review-card">
-          <div class="pad-review-stars">★★★★★</div>
-          <p class="pad-review-text">
-            «Ми дуже переживали за адаптацію, бо син важко залишався без мене. Але в Падінгтоні все пройшло на диво м'яко! Вихователі знайшли підхід з перших хвилин. Тепер у нас купа нових друзів і чудовий режим дня!»
-          </p>
-          <div class="pad-review-author-box">
-            <div class="pad-review-avatar">МД</div>
-            <div>
-              <strong style="display:block; font-size: 15px;">Марина Дорошенко</strong>
-              <span style="font-size: 13px; color: var(--pad-text-muted);">мама Тимурчика (2.5 роки)</span>
-            </div>
-          </div>
         </div>
-
-        <div class="pad-review-card">
-          <div class="pad-review-stars">★★★★★</div>
-          <p class="pad-review-text">
-            «Для нас величезний плюс — наявність безпечного укриття прямо під приміщенням та закритий чистий дворик. Діти постійно зайняті чимось цікавим: фітнес, малювання, досліди. Дуже рекомендую всім батькам Кам'янця!»
-          </p>
-          <div class="pad-review-author-box">
-            <div class="pad-review-avatar">ОК</div>
-            <div>
-              <strong style="display:block; font-size: 15px;">Оксана Ковальчук</strong>
-              <span style="font-size: 13px; color: var(--pad-text-muted);">мама Даринки (4 роки)</span>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= FAQ ================= -->
-  <section class="pad-faq-section">
-    <div class="pad-container">
-      <div class="pad-section-header">
-        <span class="pad-badge-chip badge-gold">❓ Питання батьків</span>
-        <h2 class="pad-section-title">Часті запитання про простір</h2>
-      </div>
-
-      <div class="pad-faq-list">
-        
-        <div class="pad-faq-item active">
-          <div class="pad-faq-q">
-            <span>Як проходить перший пробний день і адаптація?</span>
-            <span class="pad-faq-icon">+</span>
-          </div>
-          <div class="pad-faq-a">
-            Ми знайомимося поступово! У перший день мама або тато можуть побути поруч із малюком перші 30–60 хвилин, щоб дитина відчула безпеку. Вихователі м'яко залучають до гри, знайомлять з іграшками та іншими дітками.
-          </div>
-        </div>
-
-        <div class="pad-faq-item">
-          <div class="pad-faq-q">
-            <span>Що потрібно брати із собою до «Падінгтона»?</span>
-            <span class="pad-faq-icon">+</span>
-          </div>
-          <div class="pad-faq-a">
-            Змінне зручне взуття (тапочки або сандалики), змінний комплект одягу за сезоном та особисту пляшечку для водички. Всі навчальні посібники, фарби, пластилін та перекуси ми надаємо!
-          </div>
-        </div>
-
-        <div class="pad-faq-item">
-          <div class="pad-faq-q">
-            <span>Що робити під час сигналу повітряної тривоги?</span>
-            <span class="pad-faq-icon">+</span>
-          </div>
-          <div class="pad-faq-a">
-            Безпека дітей — наш головний пріоритет. Наше укриття розташоване безпосередньо під першим поверхом будівлі. Педагоги організовано спускають малюків, де є зручні місця, світло, запаси питної води, ігри та розвиваючі матеріали.
-          </div>
-        </div>
-
-        <div class="pad-faq-item">
-          <div class="pad-faq-q">
-            <span>Чи є заняття у вихідні дні?</span>
-            <span class="pad-faq-icon">+</span>
-          </div>
-          <div class="pad-faq-a">
-            Так! Щосуботи у нас працює суботній клуб вихідного дня (Saturday English Club & Art Lab), де малюки можуть провести час весело та з користю.
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= КОНТАКТИ ТА ФОРМА ЗАПИСУ ================= -->
-  <section id="contacts" class="pad-contact-section">
-    <div class="pad-container">
-      <div class="pad-contact-grid">
-        
-        <div class="pad-contact-info-card">
-          <span class="pad-badge-chip badge-gold">📍 Чекаємо в гості</span>
-          <h2 style="font-size: 28px; margin-bottom: 16px;">Завітайте на екскурсію до «Падінгтона»</h2>
-          <p style="color: var(--pad-text-muted); margin-bottom: 28px;">
-            Покажемо наш затишний простір, познайомимо з педагогами та відповімо на всі ваші запитання за філіжанкою чаю.
-          </p>
-
-          <div class="pad-contact-item">
-            <div class="pad-contact-icon">📍</div>
-            <div>
-              <strong>Адреса у Кам'янці-Подільському:</strong>
-              <p style="color: var(--pad-text-muted); margin: 4px 0 0 0;">📍 Кам'янець-Подільський: вул. Симона Петлюри, 16 • вул. Героїв Маріуполя, 4-м</p>
+    <!-- ============ КОНТАКТ ============ -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact__card" data-reveal data-meteors="10" data-spot>
+          <div class="contact__text">
+            <div class="ptag" aria-hidden="true"><span class="ptag__hole"></span><b>Please look after this little one.</b><span>Thank you.</span><small>— і ми подбаємо 💙</small></div>
+            <h2>Приходьте знайомитися!</h2>
+            <p>Залиште номер — зателефонуємо, розповімо про вільні місця й запросимо на екскурсію.</p>
+            <div class="contact__lines">
+              <a href="tel:+380688829988">(068) 88 299 88</a>
+              <a href="tel:+380673816438">(067) 38 164 38</a>
+              <a href="https://www.instagram.com/padington_by_1kyivcourses" target="_blank" rel="noopener">@padington_by_1kyivcourses ↗</a>
             </div>
+            <p class="contact__addr">Локації в Кам'янці-Подільському: вул. Симона Петлюри, 16 · вул. Героїв Маріуполя, 4-м · вул. Данила Галицького, 3-А</p>
           </div>
-
-          <div class="pad-contact-item">
-            <div class="pad-contact-icon">📞</div>
-            <div>
-              <strong>Контактні телефони:</strong>
-              <p style="margin: 4px 0 0 0;">
-                <a href="tel:+380688829988" style="color: var(--pad-blue); font-weight: 700; text-decoration: none;">(068) 88 299 88</a> • 
-                <a href="tel:+380673816438" style="color: var(--pad-blue); font-weight: 700; text-decoration: none;">(067) 38 164 38</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="pad-contact-item">
-            <div class="pad-contact-icon">🕒</div>
-            <div>
-              <strong>Графік занять:</strong>
-              <p style="color: var(--pad-text-muted); margin: 4px 0 0 0;">Понеділок – П'ятниця: 09:00 – 13:00</p>
-            </div>
-          </div>
-
-          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--pad-border);">
-            <a href="https://www.instagram.com/padington_by_1kyivcourses/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--pad-red); text-decoration: none;">
-              <span>📸 Стежте за нами в Instagram: @padington_by_1kyivcourses →</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="pad-form-card">
-          <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">Записатися на пробний день 🧸</h3>
-          <p style="color: var(--pad-text-muted); font-size: 14.5px; margin-bottom: 24px;">
-            Заповніть форму, і наш адміністратор зателефонує вам для узгодження зручного часу знайомства:
-          </p>
-
-          <form onsubmit="handlePadFormSubmit(event)">
-            <input type="hidden" name="program" value="Запис на пробний день у Падінгтон">
-
-            <div class="pad-form-group">
-              <label for="padParentName">Ваше ім'я (мами або тата):</label>
-              <input type="text" id="padParentName" name="parentName" class="pad-form-control" placeholder="Олена чи Михайло" required>
-            </div>
-
-            <div class="pad-form-group">
-              <label for="padPhone">Номер телефону:</label>
-              <input type="tel" id="padPhone" name="phone" class="pad-form-control" placeholder="+38 (068) 000-00-00" required>
-            </div>
-
-            <div class="pad-form-group">
-              <label for="padChildAge">Вік дитини:</label>
-              <select id="padChildAge" name="childAge" class="pad-form-control">
-                <option value="2 – 3 роки">2 – 3 роки (група Little Cubs)</option>
-                <option value="3 – 4 роки">3 – 4 роки (група Explorers)</option>
-                <option value="4 – 6 років">4 – 6 років (підготовка до школи)</option>
-              </select>
-            </div>
-
-            <button type="submit" class="pad-btn pad-btn-gold pad-btn-lg" style="width: 100%; margin-top: 10px;">
-              Надіслати заявку 🚀
-            </button>
+          <form class="contact__form" data-lead-form data-beam="#ffc56b,#d7263d" novalidate>
+            <input type="hidden" name="interest" value="Paddington">
+            <div class="field"><input type="text" name="name" id="k-name" placeholder=" " required autocomplete="name"><label for="k-name">Ім'я мами чи тата</label></div>
+            <div class="field"><input type="text" name="child" id="k-child" placeholder=" "><label for="k-child">Вік малюка</label></div>
+            <div class="field"><input type="tel" name="phone" id="k-phone" placeholder=" " required autocomplete="tel"><label for="k-phone">Телефон</label></div>
+            <label class="consent"><input type="checkbox" required checked> Я даю згоду на обробку персональних даних</label>
+            <button class="pill-btn pill-btn--red pill-btn--block" type="submit">Хочу на екскурсію</button>
+            <p class="contact__ok" data-form-ok hidden>Ура! 🎉 Ми зателефонуємо найближчим часом.</p>
           </form>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ================= ФУТЕР ================= -->
-  <footer class="pad-footer">
-    <div class="pad-container">
-      <div class="pad-footer-grid">
-        
-        <div class="pad-footer-brand">
-          <h3>Paddington 🧸</h3>
-          <p>
-            Англомовний розвиваючий простір щасливого дитинства у Кам'янці-Подільському. Проєкт мережі «Перші Київські Курси».
-          </p>
-        </div>
-
-        <div class="pad-footer-col">
-          <h4>Простір</h4>
-          <ul class="pad-footer-links">
-            <li><a href="#about">Про простір</a></li>
-            <li><a href="#programs">Напрямки розвитку</a></li>
-            <li><a href="#routine">Розклад дня</a></li>
-            <li><a href="#ages">Вікові групи</a></li>
-          </ul>
-        </div>
-
-        <div class="pad-footer-col">
-          <h4>Батькам</h4>
-          <ul class="pad-footer-links">
-            <li><a href="#quiz">Тест готовності</a></li>
-            <li><a href="#safety">Безпека та укриття</a></li>
-            <li><a href="#pricing">Тарифи</a></li>
-            <li><a href="#reviews">Відгуки</a></li>
-          </ul>
-        </div>
-
-        <div class="pad-footer-col">
-          <h4>Контакти</h4>
-          <ul class="pad-footer-links" style="font-size: 13.5px; line-height: 1.8;">
-            <li>📍 вул. Данила Галицького, 3-А</li>
-            <li>📞 <a href="tel:+380688829988">(068) 88 299 88</a></li>
-            <li>📞 <a href="tel:+380673816438">(067) 38 164 38</a></li>
-            <li>📸 <a href="https://www.instagram.com/padington_by_1kyivcourses/" target="_blank">@padington_by_1kyivcourses</a></li>
-          </ul>
-        </div>
-
+  <footer class="ftr ftr--kids" data-footer>
+    <div class="ftr__inner">
+      <div class="ftr__stars" aria-hidden="true"></div>
+      <div class="ftr__meteors" data-meteors="10" aria-hidden="true"></div>
+      <div class="ftr__city" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220V170h70v-30h40v40h60v-60h30v60h80v-40h50v30h60V90l12-36 12 36v130h26v-70h120v-26h18v26h110v-50l8-14 8 14v100h40V40l10-26 10 26v26h12v154h28v-80h130v-36h24v36h80v-26h60v50h70v-40h68v90z" fill="rgba(255,255,255,.07)"/><g fill="#ffd98a" opacity=".55"><rect x="1012" y="80" width="6" height="10"/><rect x="1026" y="80" width="6" height="10"/><rect x="520" y="160" width="6" height="8"/><rect x="540" y="160" width="6" height="8"/><rect x="1190" y="150" width="6" height="8"/><rect x="300" y="170" width="6" height="8"/></g></svg>
+        <span class="ftr__bus"><svg viewBox="0 0 120 70"><rect x="2" y="2" width="114" height="56" rx="8" fill="#c8102e"/><g fill="#ffe6b3"><rect x="28" y="8" width="18" height="16" rx="2"/><rect x="50" y="8" width="18" height="16" rx="2"/><rect x="72" y="8" width="18" height="16" rx="2"/><rect x="94" y="8" width="18" height="16" rx="2"/><rect x="36" y="37" width="18" height="14" rx="2"/><rect x="58" y="37" width="18" height="14" rx="2"/><rect x="80" y="37" width="18" height="14" rx="2"/><rect x="6" y="20" width="18" height="16" rx="2"/></g><circle cx="26" cy="60" r="9" fill="#111"/><circle cx="92" cy="60" r="9" fill="#111"/></svg></span>
       </div>
-
-      <div class="pad-footer-bottom">
-        <p>&copy; 2026 Англомовний дитячий простір «Падінгтон». Всі права захищено 🧸</p>
-        <p><a href="index.html" class="pad-footer-parent-link">← Перейти на «Перші Київські Курси»</a></p>
+      <div class="container ftr__content">
+        <div class="ftr__cta">
+          <p class="ftr__kicker"><span class="ftr__live"></span> Next stop — Paddington</p>
+          <a href="#" class="ftr__big" data-open-modal="Записатися на безкоштовну екскурсію" data-interest="Екскурсія" data-cursor="Yay!">
+            Приходьте <em>на чай</em>
+            <span class="ftr__arrow" data-magnetic><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a>
+        </div>
+        <div class="ftr__grid">
+          <div class="ftr__col">
+            <h4>Навігація</h4>
+            <a href="#directions">Заняття</a><a href="#ages">Групи</a><a href="#day">Наш день</a><a href="#price">Вартість</a><a href="#contact">Контакти</a>
+          </div>
+          <div class="ftr__col">
+            <h4>Контакти</h4>
+            <a href="tel:+380688829988" class="ftr__strong">(068) 88 299 88</a>
+            <a href="tel:+380673816438" class="ftr__strong">(067) 38 164 38</a>
+            <span>Кам'янець-Подільський</span>
+          </div>
+          <div class="ftr__col">
+            <h4>Розклад</h4>
+            <span>Ранкова зміна · 9:00–13:00</span>
+            <span>Вечірня зміна · 14:00–18:00</span>
+            <span class="ftr__clock">London · <b data-london-clock>--:--</b> · Київ · <b data-kyiv-clock>--:--</b></span>
+          </div>
+          <div class="ftr__col">
+            <h4>Ми в мережі</h4>
+            <div class="dock" data-dock><a href="https://www.instagram.com/padington_by_1kyivcourses" target="_blank" rel="noopener" aria-label="Instagram" data-cursor="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/1kyivcourses" target="_blank" rel="noopener" aria-label="Facebook" data-cursor="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21z"/></svg></a><a href="https://t.me/firstkyivcourses" target="_blank" rel="noopener" aria-label="Telegram" data-cursor="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.3-.5-1.8-1.6-1.4zM8.7 13.7l9-5.7c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg></a></div>
+            <a href="./index.html" class="ftr__kids">← Курси для всієї родини</a>
+          </div>
+        </div>
+        <div class="ftr__word" data-letters aria-hidden="true">Paddington</div>
+        <div class="ftr__bottom">
+          <span>© <span data-year>2026</span> Paddington by Перші Київські Курси</span>
+          <span>Please look after this bear. Thank you.</span>
+          <button class="ftr__top" data-to-top aria-label="Нагору" data-magnetic><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ================= МОДАЛЬНЕ ВІКНО ================= -->
-  <div id="padModal" class="modal" aria-hidden="true" role="dialog">
-    <div class="modal-overlay" onclick="closePadModal()"></div>
-    <div class="modal-container">
-      <button class="modal-close" onclick="closePadModal()" aria-label="Закрити">&times;</button>
-      
-      <h3 id="padModalTitle" style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">
-        Запис на пробний день у «Падінгтон» 🧸
-      </h3>
-      <p style="color: var(--pad-text-muted); margin-bottom: 22px; font-size: 14.5px;">
-        Залиште ваші контакти, і ми узгодимо зручний день для першого знайомства малюка з простором.
-      </p>
-
-      <form onsubmit="handlePadFormSubmit(event)">
-        <input type="hidden" id="padModalProgramInput" value="Пробний день">
-
-        <div class="form-group">
-          <label for="padModalName">Ваше ім'я:</label>
-          <input type="text" id="padModalName" name="parentName" class="form-control" placeholder="Ірина чи Дмитро" required>
-        </div>
-
-        <div class="form-group">
-          <label for="padModalPhone">Номер телефону:</label>
-          <input type="tel" id="padModalPhone" name="phone" class="form-control" placeholder="+38 (068) 000-00-00" required>
-        </div>
-
-        <div class="form-group">
-          <label for="padModalAge">Вік малюка:</label>
-          <select id="padModalAge" name="childAge" class="form-control">
-            <option value="2-3 роки">2 – 3 роки (група Little Cubs)</option>
-            <option value="3-4 роки">3 – 4 роки (група Explorers)</option>
-            <option value="4-6 років">4 – 6 років (підготовка до школи)</option>
-          </select>
-        </div>
-
-        <button type="submit" class="pad-btn pad-btn-gold pad-btn-lg" style="width: 100%; margin-top: 10px;">
-          Записатися на екскурсію 🧸
-        </button>
+  <!-- ============ МОДАЛКА ============ -->
+  <div class="modal" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="kmodal-title">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__box">
+      <button class="modal__close" data-close-modal aria-label="Закрити">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="modal__eyebrow">Paddington · 2–6 років</p>
+      <h2 class="modal__title" id="kmodal-title" data-modal-title>Записатися на екскурсію</h2>
+      <p class="modal__text">Залиште контакти — розповімо про вільні місця та запросимо познайомитися.</p>
+      <form data-lead-form novalidate>
+        <input type="hidden" name="interest" value="Екскурсія">
+        <div class="field"><input type="text" name="name" id="km-name" placeholder=" " required autocomplete="name"><label for="km-name">Ваше ім'я</label></div>
+        <div class="field"><input type="tel" name="phone" id="km-phone" placeholder=" " required autocomplete="tel"><label for="km-phone">Телефон</label></div>
+        <label class="consent"><input type="checkbox" required checked> Я даю згоду на обробку персональних даних</label>
+        <button class="pill-btn pill-btn--red pill-btn--block" type="submit">Надіслати</button>
       </form>
+      <div class="modal__success">
+        <div class="modal__success-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3 class="modal__done-title">Hooray!</h3>
+        <p class="modal__text" style="display:block">Заявку прийнято — скоро зателефонуємо.</p>
+        <button class="pill-btn pill-btn--navy" data-close-modal>Чудово</button>
+      </div>
     </div>
   </div>
 
-  <!-- СКРИПТИ -->
-  <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.min.js"></script>
-  <script src="./src/js/paddington.js"></script>
+  <script type="module" src="./src/js/kids.js"></script>
 </body>
 </html>

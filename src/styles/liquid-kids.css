@@ -1,0 +1,22 @@
+:root { --tinted: rgba(204, 22, 48, .8); --tinted-on: rgba(205, 28, 52, .94); --pane: .5; --lens-soft: blur(10px) contrast(48%) brightness(1.46) saturate(170%); }
+
+@media (min-width: 1101px) {
+  .hero__copy.lg { --fog: .4; left: calc(var(--edge) - 16px); bottom: 24px; width: max-content; max-width: none; padding: 28px 40px 32px 36px; border-radius: 40px; }
+  .pin__card.hero__tag.lg { --fog: .4; }
+  .contact__text { --fog: .44 !important; padding: 40px 48px; border-radius: 40px; }
+  .contact .contact__card.lg { gap: 24px; align-items: stretch; }
+  .contact__form.plate, .age.plate, .deep .plate { --fog: .52; }
+  .contact__form.plate { display: grid; align-content: center; }
+  .worlds__text { --fog: .44; width: min(472px, 36vw); bottom: 160px; padding: 24px 28px; }
+  .directions .head { grid-template-columns: 1fr 384px; }
+  .deep .lead, .deep .shifts, .bearnote__bubble[data-mist] { --lens: 4; --fog: .44; }
+  .shifts { padding: 12px 20px; }
+  .price > .container { gap: 16px; }
+  .price .lead { margin-top: 16px; max-width: none; padding-block: 12px; }
+  .bearnote__bubble { padding: 24px 28px; }
+  .bearnote { grid-template-columns: min(304px, 38vh, 22vw) auto; gap: 16px; }
+}
+
+@media (min-width: 600px) and (max-width: 1100px) {
+  .hero__giant { font-size: min(16.6vw, 26svh); }
+}

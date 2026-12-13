@@ -1,0 +1,67 @@
+:root {
+  --rim-clear: 0 0 6px rgba(15, 44, 74, .04), 0 2px 6px rgba(15, 44, 74, .1), inset 3px 3px .5px -3px rgba(10, 30, 60, .5), inset -3px -3px .5px -3px rgba(10, 30, 60, .44), inset 1px 1px 1px -.5px rgba(10, 30, 60, .24), inset -1px -1px 1px -.5px rgba(10, 30, 60, .24), inset 0 0 6px 6px rgba(255, 255, 255, .26), inset 0 0 2px 2px rgba(255, 255, 255, .34), 0 12px 24px -16px rgba(15, 44, 74, .5);
+  --rim-tint: inset 0 1px 1px rgba(255, 255, 255, .75), inset 2px 2px 2px -1px rgba(255, 255, 255, .8), inset -2px -2px 2px -1px rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 -10px 16px -8px rgba(255, 255, 255, .34), inset 0 8px 14px -8px rgba(255, 255, 255, .42), 0 2px 6px rgba(15, 44, 74, .14);
+  --clear: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .12) 52%, rgba(255, 255, 255, .34));
+  --clear-on: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34) 52%, rgba(255, 255, 255, .54));
+}
+
+.liquid-defs { position: absolute; pointer-events: none; }
+
+.pill-btn, .btn, .age__btn, .slider-btn, .course__link, .hdr__cta, .ftr__arrow, .ftr__top, .ask__links a, .kids-promo__go, .modal__close, .lead-fields button[type="submit"], .modal__success button {
+  -webkit-backdrop-filter: blur(6px) saturate(150%); backdrop-filter: blur(6px) saturate(150%);
+  transition: scale .5s var(--ease), translate .5s var(--ease), background-color .4s, color .4s;
+}
+.has-liquid :is(.pill-btn, .btn, .age__btn, .slider-btn, .course__link, .hdr__cta, .ftr__arrow, .ftr__top, .ask__links a, .kids-promo__go, .modal__close) { backdrop-filter: url(#liquid-button) saturate(140%); }
+:is(.pill-btn, .btn, .age__btn, .slider-btn, .course__link, .hdr__cta, .ftr__arrow, .ask__links a, .kids-promo__go):hover { scale: 1.05; transform: none; }
+:is(.pill-btn, .btn, .age__btn, .slider-btn, .course__link, .hdr__cta, .ftr__arrow, .ask__links a, .kids-promo__go):active { scale: .98; }
+
+.pill-btn--white, .pill-btn--white.lg, .pill-btn--cream, .pill-btn--navy, .btn--dark, .btn--ghost, .age .age__btn, .slider-btn, .ftr__top, .ask__links a, .kids-promo__go, .modal__close, .has-lens .pill-btn--white.lg {
+  border: 0; background: var(--clear); color: var(--ink); box-shadow: var(--rim-clear);
+}
+:is(.pill-btn--white, .pill-btn--white.lg, .pill-btn--cream, .pill-btn--navy, .btn--dark, .btn--ghost, .age .age__btn, .slider-btn, .ftr__top, .ask__links a, .kids-promo__go, .modal__close):hover {
+  background: var(--clear-on); color: var(--ink); box-shadow: var(--rim-clear);
+}
+.pill-btn--white.lg { --lens: 0; }
+
+.pill-btn--blue, .btn--accent, .price--featured .btn--accent, .course__link, .hdr__cta, .ftr__arrow {
+  --cast: rgba(15, 80, 220, .7); color: #fff; background: var(--tinted); box-shadow: var(--rim-tint), 0 14px 28px -14px var(--cast);
+}
+.lead-fields button[type="submit"], .modal__success button { --cast: rgba(15, 44, 74, .5); border: 0; border-radius: 999px; color: #fff; background: var(--tinted); box-shadow: var(--rim-tint), 0 14px 28px -14px var(--cast); }
+.lead-fields button[type="submit"]:hover, .modal__success button:hover { background: var(--tinted-on); }
+.pill-btn--red { --cast: rgba(190, 26, 48, .7); color: #fff; background: var(--tinted); box-shadow: var(--rim-tint), 0 14px 28px -14px var(--cast); }
+:is(.pill-btn--blue, .btn--accent, .price--featured .btn--accent, .course__link, .hdr__cta, .pill-btn--red):hover { background: var(--tinted-on); box-shadow: var(--rim-tint), 0 14px 28px -14px var(--cast); }
+.ftr__big:hover .ftr__arrow { background: var(--tinted-on); scale: 1.05; }
+.pill-btn--blue::after, .pill-btn--red::after, .btn--accent::after { display: none; }
+
+.hdr__cta, .course__link { border-radius: 999px; }
+.pill-btn__arrow, .course__link span { border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .2); box-shadow: inset 1px 1px 1px -.5px rgba(255, 255, 255, .9), inset -1px -1px 1px -.5px rgba(255, 255, 255, .7); }
+
+.lg, .plate { --fog: .34; }
+
+@media (min-width: 1101px) {
+  .plate { --fog: .36; }
+  [data-mist], .section-lead, .lead, .contacts__info, .tongue__list, .tabs, .ask, .gift, .deep .lead, .deep .shifts, .hero__copy.lg, .bearnote__bubble[data-mist] {
+    --lens: 1; --fog: .36; border-radius: 28px;
+  }
+  html:not(.has-lens) :is([data-mist], .section-lead, .lead)::before { display: none; }
+  html:not(.has-lens) :is(.plate, [data-mist], .section-lead, .lead, .contacts__info, .tongue__list, .tabs, .ask, .gift) {
+    background: rgba(var(--glass-tint), .42); -webkit-backdrop-filter: var(--lens-soft); backdrop-filter: var(--lens-soft); box-shadow: var(--rim-sheet);
+  }
+  .section-lead, .lead { width: fit-content; max-width: 408px; padding: 20px 24px; border-radius: 24px; }
+}
+
+:root { --rim-sheet: inset 2px 2px 1px 0 rgba(255, 255, 255, .62), inset -1px -1px 1px 1px rgba(255, 255, 255, .5), 0 6px 6px rgba(15, 44, 74, .08), 0 0 20px rgba(15, 44, 74, .08); }
+
+html:not(.has-lens) .lg, .modal__box {
+  box-shadow: var(--rim-sheet);
+}
+
+@media (max-width: 1100px) {
+  html:not(.has-lens) :is(.section.lg, .stats.lg, .hero__main.lg, .hero__copy.lg, .hero__cards.plate, .pin__card.lg, .languages__head.lg, .contact__card.lg, .day.lg, .kids-promo__card) {
+    background: rgba(var(--glass-tint), var(--pane)); -webkit-backdrop-filter: var(--lens-soft); backdrop-filter: var(--lens-soft); box-shadow: var(--rim-sheet);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.pill-btn, .btn, .age__btn, .slider-btn, .course__link, .hdr__cta, .ftr__arrow, .ask__links a, .kids-promo__go):hover { scale: 1; }
+}

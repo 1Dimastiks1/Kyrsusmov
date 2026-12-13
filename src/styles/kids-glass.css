@@ -1,0 +1,82 @@
+:root {
+  --glass-tint: 255, 250, 241;
+  --scene-sky: linear-gradient(180deg, #a9cdea, #f3dfc0 70%);
+  --scene-at: 50% 60%;
+  --hdr-scrim: rgba(255, 248, 236, .72);
+  --hdr-scrim-height: 200px;
+  --inner: rgba(255, 252, 246, .68);
+  --inner-hover: rgba(255, 253, 249, .88);
+  --rim: rgba(255, 255, 255, .78);
+  --lift: 0 24px 48px -32px rgba(27, 47, 94, .42), inset 0 1px 0 rgba(255, 255, 255, .95);
+  --ink-soft: #414f76;
+  --honey: #f0a32a;
+}
+.lg { --fog: .66; }
+
+.perk, .bubble-review, .stop, .kfaq__item, .shift, .pcard:not(.pcard--hot), .contact__form, .gcard, .bearnote {
+  background: var(--inner); border: 1px solid var(--rim); box-shadow: var(--lift);
+}
+.perk:hover, .kfaq__item[open], .stop.is-on { background: var(--inner-hover); }
+
+.chip { height: 36px; margin-bottom: 24px; border-radius: 999px; box-shadow: none; padding: 0 16px; letter-spacing: .06em; }
+
+.hero { padding: 0; }
+.hero__frame { min-height: 100svh; width: var(--sheet-w); margin: 0 auto; padding: 120px 0 24px; }
+.hero__banner { top: 120px; }
+.hero__copy.lg { --fog: .56; max-width: 496px; padding: 32px; border-radius: 36px; }
+.hero__kicker { margin-bottom: 16px; }
+.hero__lead { margin: 16px 0 24px; color: var(--ink); font-size: 16px; }
+.hero__tag { position: absolute; right: 24%; bottom: 24px; z-index: 2; padding: 16px 24px; border-radius: 24px; font-size: 14px; line-height: 1.4; }
+.hero__tag b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 20px; }
+.hero__cards { width: var(--sheet-w); max-width: none; margin: 24px auto var(--gap); gap: 16px; }
+.gcard.lg { padding: 24px; border-radius: 32px; }
+.has-lens .gcard.lg { background: transparent; border: 0; box-shadow: none; }
+.gcard--white.lg { padding-top: 80px; overflow: visible; }
+.gcard small { font-size: 14px; }
+
+.stack { gap: 24px; }
+.stack__card { border-radius: var(--r-xl); padding: 40px; gap: 40px; top: calc(88px + var(--i, 0) * 16px); background: radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), linear-gradient(165deg, #fffcf6, #fbf1df); box-shadow: inset 0 1px 0 #fff, 0 -8px 32px -24px rgba(27, 47, 94, .4), 0 32px 48px -40px rgba(27, 47, 94, .5); }
+.ages__grid, .perks__grid, .reviews__grid, .price__grid, .words__grid, .join__grid { gap: 16px; }
+.age { border-radius: var(--r-xl); }
+.age--1 { color: var(--navy); }
+.age--1::before { border-color: rgba(20, 36, 74, .22); }
+.age p, .age__years::after { opacity: 1; }
+.perk, .bubble-review { padding: 24px; border-radius: var(--r-lg); }
+.perk:nth-child(3n+2), .bubble-review:nth-child(2) { margin-top: 0; }
+.day.lg { margin: 0 auto var(--gap); border-radius: var(--sheet-r); overflow: clip; background: rgba(var(--glass-tint), .6); }
+.has-lens .day.lg { background: transparent; box-shadow: none; }
+.road__stops { gap: 32px; padding: 32px 0; }
+.stop { padding: 24px; border-radius: var(--r-lg); }
+@media (min-width: 761px) { .road { max-width: calc(100% - 192px); margin: 0; } }
+.stop p { opacity: 1; color: var(--ink-soft); }
+.pcard { padding: 32px; border-radius: var(--r-xl); }
+.shifts { gap: 16px; }
+.board { width: 100%; border-radius: var(--r-xl); }
+.kfaq__layout { gap: 40px; }
+.kfaq__item { margin-bottom: 12px; border-radius: var(--r-lg); }
+.kfaq__item summary { padding: 20px 24px; }
+.bearnote { padding: 24px; border-radius: var(--r-xl); }
+
+.contact { width: var(--sheet-w); margin: 0 auto; padding: 0; }
+.contact .container { width: 100%; }
+.contact__card.lg { padding: var(--sheet-x); border-radius: var(--sheet-r); gap: 56px; }
+.contact__card::before { display: none; }
+.contact__form { padding: 32px; border-radius: var(--r-xl); background: rgba(255, 252, 246, .88); }
+.ftr { margin-top: var(--gap); }
+
+@media (max-width: 1100px) {
+  .hero__frame { min-height: 100svh; padding: 96px 0 24px; justify-content: flex-end; }
+  .hero__copy { margin-top: 0; }
+  .hero__cards { margin: 0 auto var(--gap); padding: 0; }
+}
+@media (max-width: 700px) {
+  .hero__frame { padding: 88px 0 16px; }
+  .hero__copy.lg { padding: 24px; border-radius: 32px; max-width: none; }
+  .hero__tag { position: relative; align-self: flex-end; right: auto; bottom: auto; margin-bottom: 16px; padding: 12px 16px; }
+  .hero__tag b { font-size: 16px; }
+  .hero__cards { margin-bottom: 16px; padding: 0; }
+  .stack__card { padding: 20px; gap: 24px; }
+  .contact__card.lg { padding: 24px 16px; gap: 32px; }
+  .contact__form { padding: 24px 16px; }
+  .kfaq__layout { gap: 24px; }
+}

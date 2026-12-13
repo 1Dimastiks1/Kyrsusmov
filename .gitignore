@@ -2,3 +2,8 @@ dist
 .parcel-cache
 
 node_modules
+
+.render
+.env
+.env.local
+.vercel

@@ -1,5 +1,6 @@
 :root {
   --glass-tint: 255, 250, 241;
+  --intro-sky: radial-gradient(circle at 50% 45%, #fff6e2, #f3cf8d);
   --scene-sky: linear-gradient(180deg, #a9cdea, #f3dfc0 70%);
   --scene-at: 50% 60%;
   --hdr-scrim: rgba(255, 248, 236, .72);

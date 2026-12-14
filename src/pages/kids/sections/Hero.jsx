@@ -1,25 +1,15 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ease } from "../../../lib/motion.js";
 import { reduceMotion } from "../../../lib/env.js";
+import { useShow } from "../../../lib/intro.js";
 import { openModal } from "../../../lib/store.js";
 import BubblesCanvas from "../../../components/kids/BubblesCanvas.jsx";
 import jarImg from "../../../assets/scene/jar.webp";
 import Sparkles from "../../../components/Sparkles.jsx";
 
-const fadeIn = (i) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease, delay: 0.9 + i * 0.08 },
-});
-
-const cardIn = (i) => ({
-  initial: { opacity: 0, y: 60 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1.2, ease, delay: 1 + i * 0.1 },
-});
-
 let charIndex = 0;
 function Wavy({ text }) {
+  const show = useShow();
   return text.split(/(\s+)/).map((word, wi) => {
     if (!word) return null;
     if (/^\s+$/.test(word)) return " ";
@@ -32,9 +22,7 @@ function Wavy({ text }) {
               key={ci}
               className="wl"
               style={{ "--i": i }}
-              initial={{ y: "110%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.9, ease, delay: 0.7 + i * 0.02 }}
+              {...show({ y: "110%", opacity: 0 }, { y: "0%", opacity: 1 }, { duration: 0.9, ease, delay: 0.7 + i * 0.02 })}
             >
               {c}
             </motion.span>
@@ -47,6 +35,9 @@ function Wavy({ text }) {
 
 export default function Hero() {
   charIndex = 0;
+  const show = useShow();
+  const fadeIn = (i) => show({ opacity: 0, y: 24 }, { opacity: 1, y: 0 }, { duration: 1, ease, delay: 0.9 + i * 0.08 });
+  const cardIn = (i) => show({ opacity: 0, y: 60 }, { opacity: 1, y: 0 }, { duration: 1.2, ease, delay: 1 + i * 0.1 });
   const { scrollYProgress } = useScroll({ offset: ["start start", "100vh start"] });
   const bannerY = useTransform(scrollYProgress, [0, 1], ["0%", "80%"]);
   const bannerOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
@@ -58,7 +49,7 @@ export default function Hero() {
           <span className="hero__banner-text">A little piece of London</span>
           <span className="hero__rule" />
         </motion.div>
-        <motion.div className="hero__giant" data-word="" aria-hidden="true" initial={{ y: "78%" }} animate={{ y: "0%" }} transition={{ duration: 2.2, ease, delay: 0.5 }}>Paddington</motion.div>
+        <motion.div className="hero__giant" data-word="" aria-hidden="true" {...show({ y: "78%" }, { y: "0%" }, { duration: 2.2, ease, delay: 0.5 })}>Paddington</motion.div>
         <div className="pin" data-pin="0.765,0.715">
           <motion.p {...fadeIn(3)} className="pin__in hero__pin">
             <span className="pin__dot" aria-hidden="true" />

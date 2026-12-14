@@ -13,6 +13,25 @@ const clean = (value, max) =>
         .slice(0, max)
     : "";
 
+const escape = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function deliver(token, chat_id, message, moved = false) {
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id, ...message }),
+    signal: AbortSignal.timeout(6000),
+  });
+  if (res.ok) return;
+  const reply = await res.json().catch(() => ({}));
+  const next = reply.parameters?.migrate_to_chat_id;
+  if (next && !moved) {
+    console.error(`Група змінила номер: замініть ${chat_id} на ${next} у TELEGRAM_CHAT_ID`);
+    return deliver(token, next, message, true);
+  }
+  throw new Error(`Telegram ${res.status} ${reply.description || ""}`.trim());
+}
+
 function tooMany(ip) {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
@@ -63,31 +82,32 @@ export async function POST(request) {
 
   const child = clean(body.child, 80);
   const interest = clean(body.interest, 120);
+  const number = `+${phone.replace(/\D/g, "")}`;
   const time = new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv", dateStyle: "long", timeStyle: "short" });
-  const text = [
-    body.page === "paddington" ? "Нова заявка: садочок Paddington" : "Нова заявка: Перші Київські Курси",
-    "",
-    `Ім'я: ${name}`,
-    `Телефон: +${phone.replace(/\D/g, "")}`,
-    child && `Дитина: ${child}`,
-    interest && `Цікавить: ${interest}`,
-    "",
-    time,
-  ]
-    .filter((line) => line !== "" ? Boolean(line) : true)
-    .join("\n");
+  const message = {
+    parse_mode: "HTML",
+    link_preview_options: { is_disabled: true },
+    text: [
+      body.page === "paddington" ? "🐻 <b>Нова заявка: садочок Paddington</b>" : "🎓 <b>Нова заявка: Перші Київські Курси</b>",
+      "",
+      `👤 ${escape(name)}`,
+      `📞 ${number}`,
+      child ? `🧒 Вік малюка: ${escape(child)}` : null,
+      interest ? `💬 Цікавить: ${escape(interest)}` : null,
+      "",
+      `<i>${time}</i>`,
+    ]
+      .filter((line) => line !== null)
+      .join("\n"),
+    reply_markup: {
+      inline_keyboard: [[
+        { text: "Скопіювати номер", copy_text: { text: number } },
+        { text: "Написати в Telegram", url: `https://t.me/${number}` },
+      ]],
+    },
+  };
 
-  const sent = await Promise.allSettled(
-    chats.map(async (chat_id) => {
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id, text }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) throw new Error(`Telegram ${res.status}`);
-    }),
-  );
+  const sent = await Promise.allSettled(chats.map((id) => deliver(token, id, message)));
   const failed = sent.filter((r) => r.status === "rejected");
   failed.forEach((r) => console.error("Заявку не доставлено:", r.reason?.name === "TimeoutError" ? "час вийшов" : String(r.reason?.message || "").replaceAll(token, "***")));
   return failed.length === chats.length ? json(502, { error: "telegram" }) : json(200, { ok: true });

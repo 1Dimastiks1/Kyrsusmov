@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ease } from "../lib/motion.js";
 import { lockScroll } from "../lib/store.js";
+import { useShow } from "../lib/intro.js";
 
 export default function HeaderShell({ className = "hdr", children, panel }) {
+  const show = useShow();
   const ref = useRef(null);
   const sheet = useRef(null);
   const links = useRef([]);
@@ -81,9 +83,7 @@ export default function HeaderShell({ className = "hdr", children, panel }) {
       className={`${className}${state}`}
       data-header=""
       onFocus={() => setHidden(false)}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1, ease, delay: 0.4 }}
+      {...show({ opacity: 0 }, { opacity: 1 }, { duration: 1, ease, delay: 0.9 })}
     >
       <div className="hdr__bar">
         {children}

@@ -6,22 +6,10 @@ import { openModal } from "../../../lib/store.js";
 import Counter from "../../../components/Counter.jsx";
 import Sparkles from "../../../components/Sparkles.jsx";
 import { useMedia } from "../../../lib/useMedia.js";
-import { INTRO_DELAY } from "./Preloader.jsx";
+import { useShow } from "../../../lib/intro.js";
 
-const D = INTRO_DELAY;
+const D = 0.3;
 const ROTATE = ["англійську", "німецьку", "польську", "італійську", "іспанську"];
-
-const fade = (i) => ({
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease, delay: D + 0.55 + i * 0.07 },
-});
-
-const line = (i) => ({
-  initial: { y: "115%" },
-  animate: { y: 0 },
-  transition: { duration: 1.3, ease, delay: D + 0.35 + i * 0.12 },
-});
 
 function Rotator() {
   const [i, setI] = useState(0);
@@ -72,6 +60,9 @@ function useDepth(progress, from, to, { far = 1500, x = 0, spin = 0, rest = 0 } 
 
 export default function Hero() {
   const ref = useRef(null);
+  const show = useShow();
+  const fade = (i) => show({ opacity: 0, y: 30 }, { opacity: 1, y: 0 }, { duration: 1, ease, delay: D + 0.55 + i * 0.07 });
+  const line = (i) => show({ y: "115%" }, { y: "0%" }, { duration: 1.3, ease, delay: D + 0.35 + i * 0.12 });
   const status = useOpenStatus();
   const wide = useMedia("(min-width: 1101px) and (min-height: 620px)");
   const film = wide && !reduceMotion;
@@ -97,7 +88,7 @@ export default function Hero() {
     <section ref={ref} className={`hero${film ? " is-film" : ""}`} data-hero="">
       <div className="hero__view">
         <motion.div className="hero__back" style={film ? { transform: wordTransform, opacity: wordOpacity } : undefined}>
-          <motion.div className="hero__giant" data-word="" aria-hidden="true" initial={{ y: "78%" }} animate={{ y: "0%" }} transition={{ duration: 2.2, ease, delay: D + 0.1 }}>ПЕРШІ</motion.div>
+          <motion.div className="hero__giant" data-word="" aria-hidden="true" {...show({ y: "78%" }, { y: "0%" }, { duration: 2.2, ease, delay: D + 0.1 })}>ПЕРШІ</motion.div>
         </motion.div>
         <motion.div className="hero__copy" style={film ? { transform: copyTransform, opacity: copyOpacity, pointerEvents: copyEvents } : undefined}>
           <div className="hero__top">
@@ -116,7 +107,7 @@ export default function Hero() {
               ))}
             </motion.ul>
           </div>
-          <motion.span className="hero__script serif" aria-hidden="true" initial={{ opacity: 0, clipPath: "inset(-20% 100% -20% -10%)" }} animate={{ opacity: 1, clipPath: "inset(-20% -10% -20% -10%)" }} transition={{ duration: 1.8, ease, delay: D + 1.1 }}>
+          <motion.span className="hero__script serif" aria-hidden="true" {...show({ opacity: 0, clipPath: "inset(-20% 100% -20% -10%)" }, { opacity: 1, clipPath: "inset(-20% -10% -20% -10%)" }, { duration: 1.8, ease, delay: D + 1 })}>
             Київські Курси
           </motion.span>
           <div className="hero__main lg" data-mist="">
@@ -148,9 +139,9 @@ export default function Hero() {
             </div>
           </div>
           <div className="pin" data-pin="0.684,0.455">
-            <motion.div className="pin__in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: D + 1.6 }}>
+            <motion.div className="pin__in" {...show({ opacity: 0 }, { opacity: 1 }, { duration: 1, delay: D + 1.4 })}>
               <i className="pin__dot" aria-hidden="true" />
-              <motion.i className="pin__line" aria-hidden="true" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.9, ease, delay: D + 1.8 }} />
+              <motion.i className="pin__line" aria-hidden="true" {...show({ scaleY: 0 }, { scaleY: 1 }, { duration: 0.9, ease, delay: D + 1.6 })} />
               <a href="#why" className="pin__card lg">
                 <span className="avatars">
                   <img src="https://res2.weblium.site/res/65784c26a16541000fbe2749/65ca213704743a000f667a5c_optimized_1669_c1476x2210-96x118.webp" alt="" loading="lazy" />

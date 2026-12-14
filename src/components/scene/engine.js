@@ -1,14 +1,15 @@
 import Pal from "./pal.js";
 import { above, BETWEEN, clamp } from "./kit.js";
 import { Reel } from "./reel.js";
-import { BLEND, BLUR, GLASS, VERT } from "./shaders.js";
+import { intro, introCell } from "../../lib/intro.js";
+import { BLEND, BLUR, GATE, GLASS, VERT } from "./shaders.js";
 
 const MAX = 16;
 const PAD = 48;
 const MASK_GOP = 8;
 
 export default class Engine {
-  constructor({ canvas, reel, video, poster, mask, veil, gop, cover = 1, aspect, stations, focus, glass, tint, pal, calmly }) {
+  constructor({ canvas, reel, video, poster, mask, veil, gop, cover = 1, aspect, stations, focus, glass, tint, gate, pal, calmly }) {
     Object.assign(this, { canvas, stations, focus, glass, aspect });
     const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("webgl");
@@ -20,6 +21,8 @@ export default class Engine {
     this.dirty = true;
     this.programs = { blend: this.program(BLEND), blur: this.program(BLUR), glass: this.program(GLASS) };
     this.tint = tint;
+    this.gate = gate;
+    if (gate && intro.live) this.programs.gate = this.program(GATE);
     gl.bindVertexArray(gl.createVertexArray());
     this.sources = { reel, video, poster, mask, veil, gop };
     this.cover = cover;
@@ -158,7 +161,7 @@ export default class Engine {
     if (alpha < 0.01 || b.bottom < 0 || b.top > this.h) return null;
     const sx = b.width / word.w;
     const sy = b.height / word.h;
-    return [b.left - PAD * sx, b.top - PAD * sy, b.width + PAD * 2 * sx, b.height + PAD * 2 * sy, alpha];
+    return [b.left - PAD * sx, b.top - PAD * sy, b.width + PAD * 2 * sx, b.height + PAD * 2 * sy, alpha * (intro.live ? clamp(intro.open * 4) : 1)];
   }
 
   front(i) {
@@ -243,6 +246,10 @@ export default class Engine {
   }
 
   step(dt) {
+    if (intro.live) {
+      intro.time += dt;
+      this.dirty = true;
+    }
     const raw = this.progress();
     const last = this.reel?.count ? this.reel.count - 1 : 0;
     this.calm = raw === this.raw ? this.calm + dt : 0;
@@ -309,7 +316,7 @@ export default class Engine {
       if (out.length === MAX) break;
       const b = el.getBoundingClientRect();
       if (b.bottom < -120 || b.top > this.h + 120 || b.width < 2) continue;
-      const alpha = hosts.reduce((v, h) => v * (h.style.opacity === "" ? 1 : +h.style.opacity), +getComputedStyle(el).opacity);
+      const alpha = hosts.reduce((v, h) => v * (intro.live ? +getComputedStyle(h).opacity : h.style.opacity === "" ? 1 : +h.style.opacity), +getComputedStyle(el).opacity);
       if (alpha < 0.01) continue;
       out.push([b.left + b.width / 2, b.top + b.height / 2, b.width / 2, b.height / 2, r, alpha, kind === 4 ? -fog : fog, kind === 2 ? -1 : kind === 3 ? -2 : Math.min(38, b.height * 0.3)]);
     }
@@ -333,7 +340,8 @@ export default class Engine {
   draw(mix, boxes = [], word = null) {
     const { gl, programs, full, small } = this;
     const view = this.w / this.h;
-    const zoom = 0.97;
+    const gated = Boolean(programs.gate) && intro.live;
+    const zoom = 0.97 * (intro.live ? 0.76 + 0.24 * intro.push : 1);
     const fit = (view > this.aspect ? [1, this.aspect / view] : [view / this.aspect, 1]).map((v) => v * zoom);
     const shift = [(1 - fit[0] / zoom) * (this.focus[0] - 0.5) + this.look.x * 0.012, (1 - fit[1] / zoom) * (this.focus[1] - 0.5) + this.look.y * 0.012];
     this.pins.forEach(([el, x, y]) => {
@@ -369,7 +377,7 @@ export default class Engine {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     scene(full);
-    if (boxes.length) {
+    if (boxes.length || gated) {
       scene(small[0]);
       const b = programs.blur;
       for (let i = 0; i < 4; i++) {
@@ -399,6 +407,21 @@ export default class Engine {
       gl.uniform4fv(g.at.look, look);
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!gated || intro.open >= 1) return;
+    const d = programs.gate;
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(d.p);
+    this.bind(0, full.tex, d.at.scene);
+    this.bind(1, small[0].tex, d.at.soft);
+    gl.uniform2f(d.at.size, this.w, this.h);
+    gl.uniform3fv(d.at.tint, this.tint);
+    gl.uniform1f(d.at.comb, this.gate === "comb" ? 1 : 0);
+    gl.uniform1f(d.at.cell, introCell(this.w, window.innerHeight, this.gate));
+    gl.uniform2f(d.at.mid, this.w / 2, window.innerHeight / 2);
+    gl.uniform3f(d.at.gate, intro.fill, intro.open, intro.time);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disable(gl.BLEND);
   }
 
   destroy() {

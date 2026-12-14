@@ -9,7 +9,8 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "bot": "node --env-file=.env scripts/bot.mjs"
+    "bot": "node scripts/bot.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "repository": {
     "type": "git",

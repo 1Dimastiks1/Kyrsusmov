@@ -10,6 +10,7 @@ import tallVideo from "../../assets/scene/kids-tall.mp4";
 import tallPoster from "../../assets/scene/kids-tall.jpg";
 
 export default {
+  gate: "comb",
   tint: [1, 0.975, 0.915],
   cover: 0.84,
   stations: {

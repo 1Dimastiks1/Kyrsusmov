@@ -1,0 +1,14 @@
+.render
+.git
+.vercel
+.parcel-cache
+.DS_Store
+.env
+.env.*
+node_modules
+dist
+scenes
+.claude
+AGENTS.md
+GEMINI.md
+scripts

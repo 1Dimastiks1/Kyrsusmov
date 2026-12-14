@@ -4,6 +4,7 @@ import Scene from "../../components/scene/Scene.jsx";
 import scene from "../../components/scene/kids.js";
 import Fly, { SkyGap } from "../../components/Fly.jsx";
 import Confetti, { celebrate } from "../../components/Confetti.jsx";
+import Preloader from "./sections/Preloader.jsx";
 import Header from "./sections/Header.jsx";
 import Hero from "./sections/Hero.jsx";
 import Ticker from "./sections/Ticker.jsx";
@@ -24,6 +25,7 @@ export default function KidsApp() {
   return (
     <Shell theme="paddington">
       <Scene scene={scene} />
+      <Preloader />
       <Confetti />
       <Header />
       <main id="top">

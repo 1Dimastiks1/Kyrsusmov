@@ -14,6 +14,7 @@ import tallPal from "../../assets/scene/pal-tall.reel?url";
 import tallStill from "../../assets/scene/pal-tall.jpg";
 
 export default {
+  gate: "drop",
   tint: [1, 1, 1],
   cover: 0.9,
   stations: {

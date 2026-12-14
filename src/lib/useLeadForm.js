@@ -53,7 +53,7 @@ export function useLeadForm(initial, onDone) {
     const form = e.currentTarget;
     const next = {
       name: values.name.trim().length < 2,
-      phone: digits(values.phone).length !== 12,
+      phone: !/^380[3-9]\d{8}$/.test(digits(values.phone)),
       consent: !values.consent,
     };
     setErrors(next);
